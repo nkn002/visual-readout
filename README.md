@@ -1,118 +1,110 @@
-# HW3: attention pooling for the region probe
+# visual-readout: reading a VLM's region activation in words
 
-DS7400 Deep Learning, Homework 3 · Khai-Nguyen Nguyen
+DS7400 Deep Learning, final application (Homework 4) · Khai-Nguyen Nguyen
 
-The experiment report is [hw3/report.pdf](hw3/report.pdf). This page follows the report, and everything for HW3 is in [hw3/](hw3/).
+**The app reads one image region's activation in words, not only as a class.** HW2 and HW3 trained probes that map Qwen2.5-VL-7B's layer-20 activation of a region to one of 20 classes. HW4 adds MapNLA: one linear map moves the same activation into the space of a frozen language decoder, and the decoder writes an explanation.
 
-**Looking for the earlier homeworks?** [README_HW1HW2.md](README_HW1HW2.md) describes Homework 1 (the region viewer, live at https://nkn002.github.io/visual-readout/) and Homework 2 (the MLP probe this homework builds on), with their results.
+**MapNLA names the class less often than the probes, but it says more about the region.** On 1,000 held-out regions, MapNLA names the right class 51.9% of the time, against 73.1% for the HW3 probe. In 83.0% of regions, it also states a true claim beyond the class, such as a color or a finer object name.
+
+![MapNLA's explanations of six test regions](hw4/figures/qualitative.png)
+
+Earlier homeworks: [README_HW1HW2.md](README_HW1HW2.md) (the region viewer and the HW2 probe) and [hw3/README.md](hw3/README.md) (the HW3 probe). This page is also at [hw4/README.md](hw4/README.md).
+
+## Install and run
+
+Pick one of three ways. Each adds to the one before.
+
+**1. Open the live site. It needs no install.** https://nkn002.github.io/visual-readout/ shows 12 Visual Genome images with precomputed read-outs.
+
+**2. Run the app on your machine. It needs no GPU.** Install Python 3.11+ and Node 22 first.
+
+```bash
+git clone https://github.com/nkn002/visual-readout && cd visual-readout
+python3 backend/app/services/scan.py --data data/sample --out frontend/public/data   # stage the 12 samples
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install torch numpy --index-url https://download.pytorch.org/whl/cpu
+backend/.venv/bin/pip install -e "backend[dev]"
+(cd backend && .venv/bin/uvicorn app.main:app --port 8000) &                          # the API and both probes
+(cd frontend && npm ci && npm run dev)                                                # open http://localhost:5173
+```
+
+In the app, open **Settings** and choose **Backend**. The backend tests run with `cd backend && .venv/bin/python -m pytest -q` (15 tests).
+
+**3. Start the GPU server. Drawn boxes and steering need it.** Use a second environment with Python 3.10 and CUDA, on a machine that shares the repository folder with the backend.
+
+```bash
+pip install -r hw4/requirements.txt                              # install torch for your CUDA first
+python scripts/model_server.py                                   # one 48 GB GPU
+python scripts/model_server.py --devices cuda:0,cuda:1,cpu       # or two 24 GB GPUs, the reconstructor on the CPU
+```
+
+- **Weights:** the server downloads Qwen2.5-VL-7B and the two NLA checkpoints (about 42 GB) from the Hugging Face Hub on its first start. The maps and both probes are in the repository, so nothing needs training.
+- **Connection:** the server writes its address to `data/db/model_server.url`, and the backend reads that file on every request.
+- **Speed:** on two RTX 3090s, one read-out took 12 s and one steering request 50 to 65 s.
+- **Slurm:** `scripts/model_server.sbatch` wraps the same command. Edit its account, partition and Python path first.
+
+## Use the app
+
+1. **Pick an image** from the 12 Visual Genome images.
+2. **Click "Default region".** The panel shows four read-outs: the HW2 and HW3 probes' top 3 classes, MapNLA's explanation, and the explanation of the NLA without the map.
+3. **Draw your own box and click "Read out (HW4)"** to get the same four read-outs for any region.
+4. **Steer.** Open "Edit the explanation and steer the VLM", replace a word (for example "dog" with "cat"), pick α and click **Steer**. The panel shows the VLM's answer without steering, with steering, and with a random direction.
+
+The app reports errors in place, such as a missing GPU server or a box that is too small.
+
+## How MapNLA works
+
+1. **Encode.** Qwen2.5-VL-7B reads the image once. Every read-out uses the layer-20 tokens under the box.
+2. **Map.** The AV-map, a 3584 × 3584 ridge regression, moves the mean of these tokens into the decoder's space. We fitted it on 12,534 Visual Genome region descriptions that both models read as text.
+3. **Decode.** The frozen NLA of Qwen2.5-7B (`kitft/nla-qwen2.5-7b-L20-av`) writes 170 tokens with greedy decoding.
+4. **Steer.** The NLA's reconstructor and the AR-map turn an edited explanation back into a direction at the VLM's layer 20.
 
 | Path | What it holds |
 |---|---|
-| [`hw3/extract_tokens.py`](hw3/extract_tokens.py) | stores the layer-20 tokens under every box |
-| [`hw3/attention_probe.py`](hw3/attention_probe.py) | the probe: mean or attention pooling, then an MLP |
-| [`hw3/train_hw3.py`](hw3/train_hw3.py) | trains and evaluates the six probes |
-| [`hw3/hw3_contrasts.py`](hw3/hw3_contrasts.py) | bootstrap intervals by box size and by category |
-| [`hw3/results/`](hw3/results/) | one JSON per probe, per-item test correctness, the 1-head model |
-| [`hw3/figures/`](hw3/figures/) | the figures on this page |
-| [`hw3/report.pdf`](hw3/report.pdf) | the experiment report |
-
-## Task and dataset
-
-![How the probe reads Qwen2.5-VL's activations](hw3/figures/mechanism.png)
-
-**The probe reads a frozen VLM's internal activations, not pixels.** Qwen2.5-VL-7B-Instruct encodes the image and the prompt. The probe takes the layer-20 activations at the image tokens under a Visual Genome bounding box and classifies the region into one of 20 object categories. In code, layer 20's output is `hidden_states[21]`.
-
-**HW3 uses the HW2 data.** The data are 50,000 regions, 2,500 per category, split by image into 39,968 train, 5,075 validation and 4,957 test regions (see the HW2 section of [README_HW1HW2.md](README_HW1HW2.md)).
-
-**HW3 needs every token under each box, not their mean.** `hw3/extract_tokens.py` re-runs Qwen2.5-VL and stores 1,549,854 tokens (11.1 GB, under `/scratch`, outside git). Each region's token mean matches its stored HW2 vector at median cosine 0.9999. A box covers 1 to 1,672 tokens, with a median of 9, and 18.5% of regions cover a single token.
-
-## Baseline: the HW2 probe
-
-**The HW2 probe mean-pools the tokens under the box and classifies the mean with an MLP.** The MLP is 3584 → 512 → ReLU → 20. It reaches 73.62% test accuracy here. Mean pooling weights every token under the box equally, and we hypothesize that this causes part of the error.
-
-## Proposed modification
-
-![Baseline and proposed probe](hw3/figures/architecture.png)
-
-**We replace mean pooling with attention pooling** (`hw3/attention_probe.py`). A learned query scores each standardized token, a softmax over the box turns the scores into weights, and the pooled vector is the weighted sum of the tokens. The query starts at zero, so training starts from the exact mean pool.
-
-**We add capacity in two more ways.** An 8-head variant gives each head its own query and its own 448-number slice of the vector. A second hidden layer makes the MLP 3584 → 512 → ReLU → 512 → ReLU → 20. Crossing pooling {mean, 1 head, 8 heads} with depth {1, 2 hidden layers} gives six probes.
-
-**We expect four things.**
-
-1. Accuracy does not change on one-token boxes, because attention pooling returns the same vector as mean pooling there.
-2. The gain from attention pooling grows with box size, because attention can focus on the more relevant activations.
-3. A second hidden layer improves accuracy through extra capacity.
-4. 8-head attention pooling beats 1-head attention pooling, also through extra capacity.
-
-**Every probe gets the same budget.** Each uses Adam over learning rate {3e-4, 1e-3} × weight decay {1e-4, 1e-3}, with batch 256, dropout 0.5 and early stopping on validation loss. Each keeps its best setting on validation accuracy and reruns it with 3 seeds. The test set is scored only for that setting. Intervals are 95% paired bootstraps over test regions on seed-averaged correctness, so they leave out training-seed variance.
-
-## Run the experiments
-
-Run these from the repository root.
-
-```bash
-PY=/home/rbc5xp/.conda/envs/nnedit/bin/python
-$PY training/prepare_data.py                                          # data/raw/regions20.npz, as in HW2
-$PY hw3/extract_tokens.py --out /scratch/rbc5xp/visual-readout        # tokens under every box: about 45 min on one A40
-$PY hw3/train_hw3.py --tokens /scratch/rbc5xp/visual-readout          # six probes: about 5 min per three probes on one A40
-#   split over two GPUs: --arms 0,2,5 on one, --arms 1,3,4 on the other, then --merge
-$PY hw3/hw3_contrasts.py                                              # box-size and per-category intervals
-```
-
-`train_hw3.py --synthetic` runs the whole pipeline on random data as a smoke test. The training loop is written out step by step in `train_one`: forward pass, cross-entropy, `loss.backward()`, Adam step. The attention probes hold all tokens on the GPU and need about 13 GB of GPU memory. Results are committed in `hw3/results/`: one JSON per probe, per-item test correctness, `results.json` and the 1-head model `best_attn1.pt`.
+| [`hw4/mapnla/`](hw4/mapnla/) | the two maps, the frozen NLA and steering; `nla_inference.py` comes from the NLA release (Apache-2.0, [LICENSE](hw4/mapnla/LICENSE-nla_inference)) |
+| [`hw4/maps/`](hw4/maps/) | `av_L20.npz` and `ar_L20.npz` (float16, 25.7 MB each) |
+| [`scripts/model_server.py`](scripts/model_server.py) | the GPU server |
+| [`backend/app/routers/readout.py`](backend/app/routers/readout.py) | the read-out and steering routes; the backend runs both probes |
+| [`frontend/src/components/ReadoutPanel.tsx`](frontend/src/components/ReadoutPanel.tsx) | the read-out panel and the steering form |
+| [`hw4/eval/`](hw4/eval/), [`hw4/results/`](hw4/results/) | the evaluation scripts and every output |
 
 ## Results
 
-Test accuracy (%), mean ± std over 3 seeds. Gains are in points with 95% intervals.
+We test on 1,000 regions from the HW2 and HW3 test split, after dropping the 618 images whose descriptions fitted the maps. A Claude Haiku 5.5 judge maps each explanation to one of the 20 classes. A second judge sees the photo and marks each claim beyond the class as true in the box, true elsewhere, false or unsure. Brackets show 95% bootstrap intervals.
 
-| Pooling | 1 hidden layer | 2 hidden layers | Gain from the second layer |
-|---|---|---|---|
-| Mean pool | 73.62 ± 0.38 (HW2) | 74.10 ± 0.21 | +0.48 [+0.01, +0.95] |
-| Attention, 1 head | 74.10 ± 0.15 | 74.33 ± 0.08 | +0.23 [−0.29, +0.71] |
-| Attention, 8 heads | 74.48 ± 0.17 | **75.07 ± 0.25** | +0.59 [+0.09, +1.06] |
+| Read-out | 20-way accuracy (%) | Regions with a true beyond-class claim (%) |
+|---|---|---|
+| HW2 probe (MLP) | 71.3 [68.5, 74.1] | none (class only) |
+| HW3 probe (attention pooling) | **73.1** [70.3, 75.9] | none (class only) |
+| NLA without the map | 46.9 [43.8, 50.0] | 74.9 [72.2, 77.6] |
+| MapNLA | 51.9 [48.8, 55.0] | **83.0** [80.7, 85.3] |
 
-| Probe | Parameters | Test acc | s / epoch |
-|---|---|---|---|
-| mean pool, 1 hidden (HW2) | 1,845,780 | 73.62 | 0.09 |
-| attention 1 head, 1 hidden | 2,075,220 | 74.10 | 0.77 |
-| mean pool, 2 hidden | 2,108,436 | 74.10 | 0.21 |
-| attention 1 head, 2 hidden | 2,337,876 | 74.33 | 0.69 |
-| attention 8 heads, 1 hidden | 3,681,300 | 74.48 | 1.09 |
-| attention 8 heads, 2 hidden | 3,943,956 | 75.07 | 1.23 |
+- **MapNLA names the class 21.2 points less often than the HW3 probe** [−24.5, −17.9]. The probes trained on these 20 labels, and MapNLA never saw one.
+- **MapNLA wins on whole objects and loses on object parts.** It reaches 93.6% on wild animal against the probe's 78.7%, and 6.4% on head and face against 59.6%. In card (f), the box covers a giraffe's ear, and MapNLA names the giraffe.
+- **39.2% of MapNLA's 5,075 beyond-class claims are false.** Another 12.9% are true only elsewhere in the photo, 32.8% are true in the box, and 15.1% are unsure.
+- **The judge is strict.** We read six regions by hand and would overturn about four verdicts, all in MapNLA's favor. Six regions are too few to estimate its error rate.
 
-![Gain over HW2 by box size](hw3/figures/gain_by_box_size.png)
+## Reproduce the numbers
 
-**Prediction 1 holds for 1-head attention pooling but not for eight heads.** On one-token boxes, one head gains +0.08 points over HW2 [−1.23, +1.42]. Eight heads gain +1.30 on the same boxes [+0.04, +2.61]. We hypothesize that part of the 8-head gain comes from the jointly trained MLP or from seed variance, not from re-weighting tokens. HW2's own seeds span 73.09% to 73.90%.
+`analyze.py` recomputes every number above from the files in `hw4/results/`. It needs only numpy.
 
-**Prediction 2 holds only for the largest boxes.** One head gains at most +0.29 points on boxes of 2 to 49 tokens and +1.80 on boxes of 50 or more [+0.26, +3.34]. The gain does not grow steadily with box size. The mean pool with 2 hidden layers also gains +1.54 on these large boxes [+0.41, +2.74], so the gain is not specific to attention.
+```bash
+python hw4/eval/analyze.py
+```
 
-**Prediction 3 holds: a second hidden layer improves the mean-pool probe.** It reaches 74.10%, +0.48 points over HW2. One head with 2 hidden layers gains +0.71 over HW2 [+0.05, +1.32], so one-head attention adds only +0.24 at the same depth [−0.40, +0.80].
+The steps below regenerate those files. They need a GPU, the Visual Genome images, the HW2 data and HW3's token store, and their default paths point to our cluster, so pass your own.
 
-**Prediction 4 holds: eight heads match or beat one head.** Eight heads gain +0.73 points over one head with 2 hidden layers [+0.24, +1.23] and +0.38 with 1 hidden layer [−0.15, +0.89]. The best probe, 8 heads with 2 hidden layers, reaches 75.07%, +1.45 over HW2 [+0.82, +2.06]. Part of this gain appears on one-token boxes, so we cannot attribute all of it to attention.
+```bash
+python hw4/eval/select_test.py                   # the 1,000 test regions
+python hw4/eval/explain_test.py                  # 2,000 explanations, 4.5 min on one RTX 3090
+python hw4/eval/probe_preds.py                   # both probes' predictions
+python hw4/eval/judge.py --task class && python hw4/eval/judge.py --task claims    # needs ANTHROPIC_API_KEY
+```
 
-**Test accuracy rises with parameter count across the six probes, except for two that tie at 74.10%** (second table; 2.08 M and 2.11 M parameters). This is consistent with the report's conclusion that extra capacity drives the gain. Six probes cannot separate capacity from the kind of layer that adds it.
+## Limitations and next step
 
-Three more measurements support the same reading:
+- **Hallucination is the main limitation.** A user must check each claim against the photo.
+- **An LLM judge produced every MapNLA number,** and we checked only six regions by hand.
+- **The scope is one VLM at one layer.** The app offers steering without evaluating it and accepts no uploaded images.
 
-- **The attention weights stay close to uniform.** On test boxes with more than one token, normalized entropy is 0.90 to 0.95, where 1 means uniform. The top token gets 2.0 to 2.9 times the uniform weight (median).
-- **Attention costs 3 to 12 times more training time per epoch** than the mean pool at the same depth, and it needs the 11.1 GB token store.
-- **Recall changes differ by category** ([recall_delta.png](hw3/figures/recall_delta.png)), and example attention maps are in [attention_maps.png](hw3/figures/attention_maps.png).
-
-![Test accuracy by pooling and depth](hw3/figures/accuracy.png)
-
-![Training and validation loss per epoch for the six probes](hw3/figures/curves.png)
-
-**The probes with 2 hidden layers reach a lower validation loss and train for more epochs.** Their lowest validation loss is 0.85 to 0.89, against 0.93 to 0.97 for the probes with 1 hidden layer. Early stopping ends the 1-hidden probes after 9 to 12 epochs and the 2-hidden probes after 15 to 24. The curves show the selected setting of each probe at seed 0.
-
-## What we learned
-
-- **Adding capacity to the HW2 probe improves test accuracy.** A second hidden layer and eight attention heads both contribute, and the best probe gains +1.45 points.
-- **The results do not show that attention helps by focusing on the relevant tokens.** One head adds +0.24 points at the same depth, and eight heads gain on boxes where attention has nothing to re-weight.
-- **The results suggest that the gain is an effect of extra capacity,** consistent with scaling laws for neural networks (Kaplan et al., 2020). This is an interpretation, not a tested claim.
-
-**Next steps.** Extra capacity is one explanation of the gain, as training the MLP on attention-pooled vectors changes what the MLP learns. To verify this hypothesis, we would run two tests next: (1) re-score each trained attention probe with uniform attention weights, to separate the pooling from the MLP; and (2) widen the mean-pool MLP, to test capacity without attention.
-
-## Use of AI
-
-Claude (Anthropic), an AI coding agent, wrote `extract_tokens.py`, `attention_probe.py`, `train_hw3.py` and `hw3_contrasts.py`, made the figures, and drafted an earlier version of the report and this page. The author chose the modification (attention pooling, the 1-head against 8-head comparison and the second hidden layer) and the 2×2 control design, and wrote the report's final framing, predictions and conclusion. The author also reviewed the code and checked the results against the saved outputs. The attention pool and training loop are plain PyTorch, and no outside implementation was copied.
+The next step is to reduce hallucination in MapNLA's explanations.

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useDataSource } from "../api/source";
-import { useDefaultPredictions, useDescribeRegion, useImportAnnotations, usePredictRegion, useUpdateAnnotation } from "../api/hooks";
+import { useDefaultPredictions, useDefaultReadouts, useDescribeRegion, useImportAnnotations, usePredictRegion, useUpdateAnnotation } from "../api/hooks";
+import { ReadoutPanel } from "./ReadoutPanel";
 import { TopClasses } from "./TopClasses";
 import { ProbeViewPanel } from "./ProbeViewPanel";
 import { MentionTags } from "../features/annotate/MentionTags";
-import type { Annotation, AnnotationCreate, Arm, ConditionKey, Dataset, Geometry, PredictResult, ProbeView, Sample, Verdict } from "../types/api";
+import type { Annotation, AnnotationCreate, Arm, ConditionKey, Dataset, Geometry, PredictResult, ProbeView, Sample, Verdict, Readout } from "../types/api";
 
 interface Props {
   sample: Sample | null;
@@ -91,6 +92,17 @@ export function Inspector(p: Props) {
   const update = useUpdateAnnotation(sample?.id);
   const predictMut = usePredictRegion(sample?.id);
   const defaults = useDefaultPredictions();
+  const defaultReads = useDefaultReadouts();
+  const [reads, setReads] = useState<Record<string, Readout | { error: string } | "loading">>({});
+  const readOut = async (r: Annotation) => {
+    setReads((m) => ({ ...m, [r.id]: "loading" }));
+    try {
+      const res = await src.readoutRegion(sample!.id, r.geometry, condition);
+      setReads((m) => ({ ...m, [r.id]: res }));
+    } catch (e) {
+      setReads((m) => ({ ...m, [r.id]: { error: (e as Error).message } }));
+    }
+  };
   const [preds, setPreds] = useState<Record<string, PredictResult | { error: string } | "loading">>({});
   const [probe, setProbe] = useState<{ ann: Annotation; state: "loading" | "ready" | "error"; data?: ProbeView; error?: string } | null>(null);
   const showProbe = async (r: Annotation) => {
@@ -215,6 +227,9 @@ export function Inspector(p: Props) {
                 <button type="button" className="ask predict" disabled={preds[a.id] === "loading"} onClick={() => void predict(a)} title="Classify this region with the trained MLP (20 categories)">
                   {preds[a.id] === "loading" ? "Predicting…" : "Predict"}
                 </button>
+                <button type="button" className="ask readout-btn" disabled={reads[a.id] === "loading"} onClick={() => void readOut(a)} title="HW4: read this region's layer-20 activation with the HW2 and HW3 probes and with the NLA (MapNLA and unaligned)">
+                  {reads[a.id] === "loading" ? "Reading out…" : "Read out (HW4)"}
+                </button>
                 <button type="button" className="ask predict" onClick={() => void showProbe(a)} title="Show the input, the probe's layers and the output for this region">
                   Visualize the probe
                 </button>
@@ -242,6 +257,12 @@ export function Inspector(p: Props) {
                     <TopClasses top={pr.top} />
                   </div>
                 );
+              })()}
+              {(() => {
+                const rd = reads[a.id];
+                if (!rd || rd === "loading") return null;
+                if ("error" in rd) return <p className="err small">{rd.error}</p>;
+                return <ReadoutPanel readout={rd} sampleId={sample.id} geometry={a.geometry} condition={condition} canSteer={src.label === "api"} />;
               })()}
               {answersFor(a).map((m) => (
                 <div key={m.id} className="answer">
@@ -300,6 +321,21 @@ export function Inspector(p: Props) {
                 </span>
                 <TopClasses top={defaults.data[sample.id].top} truth={defaults.data[sample.id].true_class} />
               </div>
+            )}
+            {defaultReads.data?.[sample.id]?.[condition] && sample.image_size && (
+              <>
+                <h2>
+                  HW4 read-out <em>of this region, {condition.replace("_", " ")} image</em>
+                </h2>
+                <ReadoutPanel
+                  readout={defaultReads.data[sample.id][condition]}
+                  truth={defaultReads.data[sample.id][condition].true_class}
+                  sampleId={sample.id}
+                  geometry={{ type: "bbox", x: sample.box[0] / sample.image_size[0], y: sample.box[1] / sample.image_size[1], w: sample.box[2] / sample.image_size[0], h: sample.box[3] / sample.image_size[1] }}
+                  condition={condition}
+                  canSteer={src.label === "api"}
+                />
+              </>
             )}
           </>
         )}

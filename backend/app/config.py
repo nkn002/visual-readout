@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     classifier_dir: Path = REPO_ROOT / "backend" / "model"
     training_dir: Path = REPO_ROOT / "training"
     train_data: Path = REPO_ROOT / "data" / "raw" / "regions20.npz"  # built by training/prepare_data.py
+    hw3_probe: Path = REPO_ROOT / "hw3" / "results" / "best_attn1.pt"  # HW3 attention probe, used by the HW4 read-out
     anthropic_api_key: str | None = None  # falls back to the SDK's own resolution (env, ant auth profile)
     describe_model: str = "claude-opus-5"
 

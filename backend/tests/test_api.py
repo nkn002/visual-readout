@@ -213,3 +213,48 @@ def test_interactive_training_on_a_tiny_split(client, tmp_path, monkeypatch):
     assert classifier.info()["hidden"] == [16]
     assert client.post("/api/train/reset-model").json()["in_use"] is None
     assert client.post("/api/train", json={"activation": "softplus"}).status_code == 422
+
+
+def test_readout_and_steer_with_fake_model_server(client, monkeypatch):
+    import base64
+
+    import pytest
+
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("torch")
+    from app.services import classifier
+    from app.services import describe as dsvc
+    from app.services import readout as svc
+
+    box = {"type": "bbox", "x": 0.25, "y": 0.2, "w": 0.3, "h": 0.3}
+    assert client.post("/api/samples/cf-04/readout", json={"geometry": box}).status_code == 503
+    assert client.post("/api/samples/cf-04/readout", json={"geometry": {"type": "point", "x": 0.1, "y": 0.1}}).status_code == 422
+    try:
+        classifier.load()
+    except classifier.ClassifierUnavailable as e:
+        pytest.skip(str(e))
+    monkeypatch.setattr(dsvc, "model_url", lambda settings: "http://fake:1")
+    toks = np.random.default_rng(0).standard_normal((3, 3584)).astype(np.float16)
+    calls = []
+    monkeypatch.setattr(svc, "fetch_explain", lambda path, b, url: calls.append(b) or {
+        "mapnla": "A red bus on a city street", "unaligned": "Mathematical notation", "vector": toks.astype(np.float32).mean(0).tolist(),
+        "tokens_b64": base64.standard_b64encode(toks.tobytes()).decode(), "tokens_shape": [3, 3584], "n_tokens": 3, "seconds": 1.0, "model": "fake"})
+    r = client.post("/api/samples/cf-04/readout", json={"geometry": box})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["mapnla"].startswith("A red bus") and body["n_tokens"] == 3
+    for name in ("hw2", "hw3"):
+        probs = [t["prob"] for t in body["probes"][name]]
+        assert len(probs) == 3 and probs == sorted(probs, reverse=True)
+    assert "vector" not in body and "tokens_b64" not in body
+    client.post("/api/samples/cf-04/readout", json={"geometry": box})
+    assert len(calls) == 1  # the second request is served from the cache
+
+    monkeypatch.setattr(svc, "fetch_steer", lambda path, b, url, text, edited, alpha: {
+        "before": "bus", "after": "train", "control": "bus", "alpha": alpha, "question": "q"})
+    ok = {"geometry": box, "explanation": "a red bus", "edited": "a red train", "alpha": 1.0}
+    r = client.post("/api/samples/cf-04/steer", json=ok)
+    assert r.status_code == 200 and r.json()["after"] == "train"
+    assert client.post("/api/samples/cf-04/steer", json={**ok, "edited": "a red bus"}).status_code == 422
+    assert client.post("/api/samples/cf-04/steer", json={**ok, "alpha": 9}).status_code == 422
+    assert client.post("/api/samples/cf-04/steer", json={**ok, "edited": "  "}).status_code == 422

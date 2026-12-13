@@ -56,6 +56,9 @@ def stage(data_dir: str | Path, out_dir: str | Path) -> Path:
     # HW2: default-region predictions and the trained model's report, so the static page can show them
     if (data_dir / "predictions.json").exists():
         shutil.copyfile(data_dir / "predictions.json", out / "predictions.json")
+    # HW4: precomputed read-outs of every default region (hw4/export_readouts.py)
+    if (data_dir / "readouts.json").exists():
+        shutil.copyfile(data_dir / "readouts.json", out / "readouts.json")
     metrics = Path(__file__).resolve().parents[3] / "backend" / "model" / "metrics.json"
     if metrics.exists():
         (out / "model").mkdir(exist_ok=True)

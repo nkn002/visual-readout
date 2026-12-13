@@ -1,0 +1,16 @@
+# GPU model server (scripts/model_server.py) and the HW4 evaluation (hw4/eval/), Python 3.10.
+# Versions of the environment the results were made with. Install torch for your CUDA first.
+torch==2.10.0
+torchvision==0.25.0
+transformers==4.57.1
+accelerate==1.11.0
+safetensors==0.8.0
+huggingface_hub==0.36.2
+orjson==3.11.9
+PyYAML==6.0.3
+httpx==0.28.1
+numpy==2.2.6
+pillow==12.3.0
+# the judges of hw4/eval/judge.py only
+anthropic==2.3.0
+pydantic==2.13.4

@@ -1,4 +1,4 @@
-import type { ActivationVector, ProbeView, PredictResult, TrainConfig, TrainSnapshot, Annotation, AnnotationCreate, AnnotationUpdate, ConditionKey, Dataset, DescribeResult, Geometry, Health, Page, Sample } from "../types/api";
+import type { ActivationVector, ProbeView, PredictResult, Readout, SteerResult, TrainConfig, TrainSnapshot, Annotation, AnnotationCreate, AnnotationUpdate, ConditionKey, Dataset, DescribeResult, Geometry, Health, Page, Sample } from "../types/api";
 import type { DataSource } from "./source";
 
 export class ApiSource implements DataSource {
@@ -72,6 +72,12 @@ export class ApiSource implements DataSource {
   }
   probeRegion(sampleId: string, geometry: Geometry): Promise<ProbeView> {
     return this.req<ProbeView>(`/samples/${encodeURIComponent(sampleId)}/probe`, { method: "POST", body: JSON.stringify({ geometry }) });
+  }
+  readoutRegion(sampleId: string, geometry: Geometry, condition: ConditionKey = "orig"): Promise<Readout> {
+    return this.req<Readout>(`/samples/${encodeURIComponent(sampleId)}/readout`, { method: "POST", body: JSON.stringify({ geometry, condition }) });
+  }
+  steerRegion(sampleId: string, geometry: Geometry, explanation: string, edited: string, alpha: number, condition: ConditionKey = "orig"): Promise<SteerResult> {
+    return this.req<SteerResult>(`/samples/${encodeURIComponent(sampleId)}/steer`, { method: "POST", body: JSON.stringify({ geometry, condition, explanation, edited, alpha }) });
   }
   startTraining(cfg: TrainConfig): Promise<TrainSnapshot> {
     return this.req<TrainSnapshot>("/train", { method: "POST", body: JSON.stringify(cfg) });

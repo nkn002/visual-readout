@@ -125,3 +125,16 @@ class TrainRequest(SQLModel):
     batch_size: int = 256
     n_train: int = 8000  # training regions to use; fewer train faster on CPU
     patience: int = 5  # early stopping on validation loss
+
+
+class ReadoutRequest(SQLModel):
+    geometry: dict[str, Any]  # {"type": "bbox", "x", "y", "w", "h"} normalised to the image
+    condition: str = "orig"
+
+
+class SteerRequest(SQLModel):
+    geometry: dict[str, Any]
+    condition: str = "orig"
+    explanation: str  # the MapNLA explanation as read out
+    edited: str  # the same text after the user's edit
+    alpha: float = 1.0  # steering strength: each image token h gets alpha * ||h|| * u

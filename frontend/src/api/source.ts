@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { ActivationVector, ProbeView, PredictResult, TrainConfig, TrainSnapshot, Annotation, AnnotationCreate, AnnotationUpdate, ConditionKey, Dataset, Geometry, Page, Sample } from "../types/api";
+import type { ActivationVector, ProbeView, PredictResult, Readout, SteerResult, TrainConfig, TrainSnapshot, Annotation, AnnotationCreate, AnnotationUpdate, ConditionKey, Dataset, Geometry, Page, Sample } from "../types/api";
 import { useSettings } from "../stores/settingsStore";
 import { staticSource } from "./staticSource";
 import { ApiSource } from "./apiSource";
@@ -25,6 +25,10 @@ export interface DataSource {
   predictRegion(sampleId: string, geometry: Geometry): Promise<PredictResult>;
   /** Every stage of the probe for one region: input vector, hidden activations, output. */
   probeRegion(sampleId: string, geometry: Geometry): Promise<ProbeView>;
+  /** HW4: the two probes and the NLA (MapNLA and unaligned) on one drawn region (needs the backend and the GPU model server). */
+  readoutRegion(sampleId: string, geometry: Geometry, condition?: ConditionKey): Promise<Readout>;
+  /** HW4: steer the VLM along the edit of an explanation and ask it about the red box again. */
+  steerRegion(sampleId: string, geometry: Geometry, explanation: string, edited: string, alpha: number, condition?: ConditionKey): Promise<SteerResult>;
   /** HW2 optional: train a classifier in the backend with chosen settings and watch it live. */
   startTraining(cfg: TrainConfig): Promise<TrainSnapshot>;
   getTraining(id: string): Promise<TrainSnapshot>;

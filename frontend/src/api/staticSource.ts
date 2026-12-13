@@ -1,4 +1,4 @@
-import type { ActivationVector, ProbeView, PredictResult, TrainConfig, TrainSnapshot, Annotation, AnnotationCreate, AnnotationUpdate, ConditionKey, Dataset, Geometry, Manifest, Page, Sample } from "../types/api";
+import type { ActivationVector, ProbeView, PredictResult, Readout, SteerResult, TrainConfig, TrainSnapshot, Annotation, AnnotationCreate, AnnotationUpdate, ConditionKey, Dataset, Geometry, Manifest, Page, Sample } from "../types/api";
 import type { DataSource } from "./source";
 import { newId } from "./source";
 
@@ -94,6 +94,12 @@ export const staticSource: DataSource = {
   },
   async probeRegion(_sampleId: string, _geometry: Geometry): Promise<ProbeView> {
     throw new Error("Visualizing the probe needs the backend and the GPU model server. Open Settings and switch to Backend.");
+  },
+  async readoutRegion(_sampleId: string, _geometry: Geometry, _condition?: ConditionKey): Promise<Readout> {
+    throw new Error("Reading out a drawn region needs the backend and the GPU model server. Open Settings and switch to Backend. The default region's read-out below works without them.");
+  },
+  async steerRegion(_sampleId: string, _geometry: Geometry, _explanation: string, _edited: string, _alpha: number, _condition?: ConditionKey): Promise<SteerResult> {
+    throw new Error("Steering needs the backend and the GPU model server. Open Settings and switch to Backend.");
   },
   async startTraining(_cfg: TrainConfig): Promise<TrainSnapshot> {
     throw new Error(NEEDS_BACKEND);

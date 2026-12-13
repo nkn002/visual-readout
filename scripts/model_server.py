@@ -21,6 +21,18 @@ API (JSON):
                               research repo's own region vectors (results/data/vgreg_V.npy) and cached in
                               --pca-file. hidden_states[21] is the read-out layer L20.
 
+    POST /explain             {"image": "<base64>", "box": {...} (0..1)}                       (HW4, needs the NLA)
+                              -> {"mapnla": "...", "unaligned": "...", "vector": [3584], "tokens_b64": "<float16 [n, 3584]>",
+                                  "n_tokens", "region_tokens", "rows", "cols", "seconds"}
+                              The same layer-20 region activation, read out in words by the frozen NLA after MapNLA's
+                              AV-map (and, as the baseline, with no map). The tokens feed the backend's HW3 probe.
+    POST /steer               {"image", "box", "explanation", "edited", "alpha"}                  (HW4, needs the NLA)
+                              -> {"before", "after", "control", "alpha", "question", "seconds"}
+                              The AR and the AR-map turn the edit of the explanation into a direction in layer 20; the
+                              VLM answers QUESTION about the red box without steering, along it, and along a random
+                              direction of the same strength (control).
+
+The HW4 parts load from hw4/mapnla (copied from the MapNLA release); --no-nla serves only /describe and /activations.
 On start it writes its URL to --url-file (default data/db/model_server.url) so the backend finds it.
 Loading and prompting follow mmav.donor.load_vl in the nla repo: bf16, device_map cuda, chat template
 with image entries, processor(text=[...], images=[...]). Standard library HTTP, no extra deps.
@@ -33,12 +45,14 @@ import io
 import json
 import os
 import socket
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 VL = "Qwen/Qwen2.5-VL-7B-Instruct"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "hw4"))  # the HW4 MapNLA package
 NLA_ROOT = Path(os.environ.get("NLA_ROOT", "/standard/AikyamLab/khai/nla"))
 
 
@@ -116,7 +130,7 @@ def load_or_fit_pca(pca_file: Path, source: Path, n_rows: int = 20000, seed: int
 
 
 class Model:
-    def __init__(self, model_id: str, device_map: str = "cuda", pca=None):
+    def __init__(self, model_id: str, device_map: str = "cuda", pca=None, nla: bool = True, nla_devices: tuple[str, str] = ("cuda", "cuda")):
         import torch
         from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
 
@@ -126,6 +140,15 @@ class Model:
         self.proc = AutoProcessor.from_pretrained(model_id)
         self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(model_id, dtype=torch.bfloat16, device_map=device_map).eval()
         self.lock = threading.Lock()
+        self.nla = None
+        if nla:  # HW4: the frozen NLA (AV and AR) and MapNLA's two maps, all on the same GPU as the VLM
+            from mapnla.maps import ARMap, AVMap
+            from mapnla.nla import NLA
+            from mapnla.steer import Steerer
+
+            self.nla = NLA(*nla_devices).load(av=True, ar=True)
+            self.avmap, self.unaligned, self.armap = AVMap.load(), AVMap.unaligned(), ARMap.load()
+            self.steerer = Steerer(self.model, self.proc)
 
     def describe(self, images, prompt: str, max_new_tokens: int = 96) -> str:
         content = [{"type": "image", "image": im} for im in images] + [{"type": "text", "text": prompt}]
@@ -135,8 +158,8 @@ class Model:
             out = self.model.generate(**inp, max_new_tokens=max_new_tokens, do_sample=False)
         return self.proc.batch_decode(out[:, inp.input_ids.shape[1] :], skip_special_tokens=True)[0].strip()
 
-    def activations(self, image, box: dict, layer: int = 21, prompt: str = "Describe this image.") -> dict:
-        """The region's activation vector: mean-pool the tokens under `box` (normalised 0..1) at hidden_states[layer]."""
+    def region(self, image, box: dict, layer: int = 21, prompt: str = "Describe this image.") -> dict:
+        """The image tokens at hidden_states[layer] and the ones under `box` (normalised 0..1), with the 50%-cover rule."""
         content = [{"type": "image", "image": image}, {"type": "text", "text": prompt}]
         text = self.proc.apply_chat_template([{"role": "user", "content": content}], tokenize=False, add_generation_prompt=True)
         inp = self.proc(text=[text], images=[image], padding=True, return_tensors="pt").to(self.model.device)
@@ -154,6 +177,12 @@ class Model:
         px = (box["x"] * ow, box["y"] * oh, box["w"] * ow, box["h"] * oh)
         idx, frac = BOX_TO_TOKENS(px, grid_thw, (ow, oh))
         idx = [int(i) for i in idx]
+        return {"toks": toks, "idx": idx, "rows": rows, "cols": cols, "frac": float(frac), "n_layers": len(out.hidden_states) - 1}
+
+    def activations(self, image, box: dict, layer: int = 21, prompt: str = "Describe this image.") -> dict:
+        """The region's activation vector: mean-pool the tokens under `box` (normalised 0..1) at hidden_states[layer]."""
+        g = self.region(image, box, layer, prompt)
+        toks, idx, rows, cols, frac = g["toks"], g["idx"], g["rows"], g["cols"], g["frac"]
         region = toks[idx].mean(dim=0)  # the connector's input: one mean-pooled vector
         v = region.cpu().numpy()
         if self.pca is not None:
@@ -179,8 +208,42 @@ class Model:
             "norm": float(region.norm()),
             "top": [{"dim": int(i), "value": round(float(v[i]), 3)} for i in order],
             "region_tokens": idx, "rows": rows, "cols": cols, "grid_frac": float(frac),
-            "pooling": BOX_TO_TOKENS_SRC, "n_layers": len(out.hidden_states) - 1,
+            "pooling": BOX_TO_TOKENS_SRC, "n_layers": g["n_layers"],
         }
+
+    def explain(self, image, box: dict) -> dict:
+        """HW4: the layer-20 region activation (hidden_states[21]) read out by the frozen NLA, with MapNLA's AV-map and unmapped."""
+        import numpy as np
+
+        if self.nla is None:
+            raise RuntimeError("the NLA is not loaded (server started with --no-nla)")
+        g = self.region(image, box, 21)
+        T = g["toks"][g["idx"]]
+        v = T.mean(dim=0).cpu().numpy()
+        with self.lock:
+            mapnla, unaligned = (self.nla.explain(v[None], m, batch=1)[0] for m in (self.avmap, self.unaligned))
+        t16 = T.cpu().numpy().astype(np.float16)
+        return {"mapnla": mapnla, "unaligned": unaligned, "vector": [float(x) for x in v.tolist()],
+                "tokens_b64": base64.standard_b64encode(t16.tobytes()).decode("ascii"), "tokens_shape": list(t16.shape),
+                "n_tokens": len(g["idx"]), "region_tokens": g["idx"], "rows": g["rows"], "cols": g["cols"]}
+
+    def steer(self, image, box: dict, explanation: str, edited: str, alpha: float) -> dict:
+        """HW4: answers about the red box before and after steering layer 20 along the edit of the explanation."""
+        import numpy as np
+        from mapnla.config import QUESTION
+        from mapnla.steer import boxed, direction
+
+        if self.nla is None:
+            raise RuntimeError("the NLA is not loaded (server started with --no-nla)")
+        ow, oh = image.size
+        im = boxed(image, (box["x"] * ow, box["y"] * oh, box["w"] * ow, box["h"] * oh))
+        rnd = np.random.default_rng(0).standard_normal(3584).astype(np.float32)
+        with self.lock:
+            u = direction(self.nla, self.armap, explanation, edited)
+            before = self.steerer.ask(im)
+            after = self.steerer.ask(im, u, alpha)
+            control = self.steerer.ask(im, rnd / np.linalg.norm(rnd), alpha)
+        return {"before": before, "after": after, "control": control, "alpha": alpha, "question": QUESTION}
 
 
 def make_handler(model: Model):
@@ -195,13 +258,13 @@ def make_handler(model: Model):
 
         def do_GET(self):
             if self.path.rstrip("/") == "/health":
-                self._json(200, {"ready": True, "model": model.model_id, "device": str(model.model.device)})
+                self._json(200, {"ready": True, "model": model.model_id, "device": str(model.model.device), "nla": model.nla is not None})
             else:
                 self._json(404, {"error": "not found"})
 
         def do_POST(self):
             path = self.path.rstrip("/")
-            if path not in ("/describe", "/activations"):
+            if path not in ("/describe", "/activations", "/explain", "/steer"):
                 return self._json(404, {"error": "not found"})
             try:
                 from PIL import Image
@@ -216,6 +279,21 @@ def make_handler(model: Model):
                     t0 = time.time()
                     grid = model.activations(image, {k: float(box[k]) for k in ("x", "y", "w", "h")}, int(req.get("layer", 21)))
                     return self._json(200, {**grid, "model": model.model_id, "seconds": round(time.time() - t0, 2)})
+                if path in ("/explain", "/steer"):
+                    box = req.get("box") or {}
+                    if not req.get("image") or not all(k in box for k in ("x", "y", "w", "h")):
+                        return self._json(400, {"error": "need image and box {x, y, w, h}"})
+                    image = Image.open(io.BytesIO(base64.b64decode(req["image"]))).convert("RGB")
+                    b = {k: float(box[k]) for k in ("x", "y", "w", "h")}
+                    t0 = time.time()
+                    if path == "/explain":
+                        res = model.explain(image, b)
+                    else:
+                        text, edited = str(req.get("explanation", "")).strip(), str(req.get("edited", "")).strip()
+                        if not text or not edited:
+                            return self._json(400, {"error": "need explanation and edited"})
+                        res = model.steer(image, b, text, edited, float(req.get("alpha", 1.0)))
+                    return self._json(200, {**res, "model": model.model_id, "seconds": round(time.time() - t0, 2)})
                 images = [Image.open(io.BytesIO(base64.b64decode(b))).convert("RGB") for b in req.get("images", [])]
                 prompt = str(req.get("prompt", "Describe this image."))
                 if not images:
@@ -239,6 +317,8 @@ def main() -> None:
     ap.add_argument("--url-file", default=str(Path(__file__).resolve().parents[1] / "data" / "db" / "model_server.url"))
     ap.add_argument("--pca-file", default=str(Path(__file__).resolve().parents[1] / "data" / "db" / "pca64.npz"))
     ap.add_argument("--pca-source", default=str(NLA_ROOT / "results" / "data" / "vgreg_V.npy"))
+    ap.add_argument("--no-nla", action="store_true", help="skip the HW4 NLA (fits a 24 GB GPU; /explain and /steer then fail)")
+    ap.add_argument("--devices", default="cuda:0,cuda:0,cuda:0", help="GPUs of the VLM, the NLA's AV and its AR; three 24 GB GPUs: cuda:0,cuda:1,cuda:2")
     a = ap.parse_args()
 
     t0 = time.time()
@@ -246,7 +326,8 @@ def main() -> None:
     print(f"pca basis: {pca[3] if pca else 'none (will fit per image)'} ({time.time() - t0:.0f}s)", flush=True)
     t0 = time.time()
     print(f"loading {a.model} ...", flush=True)
-    model = Model(a.model, pca=pca)
+    dev = a.devices.split(",")
+    model = Model(a.model, device_map=dev[0], pca=pca, nla=not a.no_nla, nla_devices=(dev[1], dev[2]))
     print(f"loaded in {time.time() - t0:.0f}s on {model.model.device}", flush=True)
 
     url = f"http://{socket.gethostname()}:{a.port}"

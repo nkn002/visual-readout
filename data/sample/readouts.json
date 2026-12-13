@@ -1,0 +1,1754 @@
+{
+ "cf-00": {
+  "orig": {
+   "mapnla": "Formal descriptive caption format with an image description suggesting a restaurant or stage scene, implying a visual or cultural context.  The phrase \"A man in a white shirt and black suit stands up, 'Mr. Smith' and 'Mr. Black' \" suggests a list of names or attributes, likely a second item describing a figure's appearance or a specific object, possibly a microphone or chair.  Final token \"Barrington\" ends mid-word (\"mister MIRANDA and 'MIRVIN\"), part of an incomplete name or attribute sequence, strongly expecting \"h\" or \"a\" or \"sung\" or \"and a shiny\" to complete the second name or object.",
+   "unaligned": "Mathematical/technical prose style with formal academic notation, suggesting a quoted passage about a political figure's behavior in a formal document context.  The phrase \"Then f(x) = 0, and I rejected the chair and a certain \u03b2, and his sign was \u03b2\" implies a list of attributes or variables with parenthetical expressions, likely continuing a formula or description of the judge's demeanor.  Final token \"\u03b2\" is mid-expression (\"satisfied a, and I\" or \"a certain \u03bc...\"), strongly expecting a continuation like \"...a\" or \"the third column\" or \"a negative sign,\" completing the parenthetical clause describing the chairman's formal status.",
+   "n_tokens": 41,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.5242
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.2652
+     },
+     {
+      "label": "head and face",
+      "prob": 0.075
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.6241
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1604
+     },
+     {
+      "label": "furniture",
+      "prob": 0.0481
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "content_swap": {
+   "mapnla": "Formal English language context with a caption or image description format, suggesting a humorous or informal post about a vehicle or object.  The phrase \"A car is lying upside down on the ground with a shadow of a plane over it\" implies a compound noun or image description, likely a specific scene or wordplay involving \"blackboard\" or a hidden object, suggesting a second image or scenario.  Final token \"toplan\" is mid-word (\"a black 360 degree over a road...\"), part of an incomplete noun phrase describing an image caption, strongly expecting \"a\" or \"the shadow\" or \"a hole\" or \"of the sky,\" completing the mysterious object scenario.",
+   "unaligned": "Technical prose style with mathematical notation (\"A physicist's account\"), suggesting a quoted or parenthetical claim about a logical contradiction in a diagram.  The phrase \"Thus the motion of the object appears to be undefined, with the vertical component of the diagram omitted... and a certain segment labeled 'X'...\" implies an incomplete clause describing a spatial or temporal artifact, likely a hidden figure or offset.  Final token \"angle\" ends mid-clause (\"unless a line minus b was...\"), part of a parenthetical clause listing conditions (\"where a certain segment was drawn...\"), strongly expecting \"a negative\" or \"the shaded region\" or \"a third component of the coordinate system.\"",
+   "n_tokens": 41,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.3378
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1275
+     },
+     {
+      "label": "vehicle",
+      "prob": 0.1022
+     }
+    ],
+    "hw3": [
+     {
+      "label": "vehicle",
+      "prob": 0.4862
+     },
+     {
+      "label": "sign and text",
+      "prob": 0.1323
+     },
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.0772
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "context_swap": {
+   "mapnla": "Arabic-language image description format with informal caption style suggesting a visual or product context, likely a humorous or artistic image.  The phrase \"A man wearing a white shirt and a big hat 'Mr. Water' and 'MIRZAN' \" implies a name or label sequence with an unknown word or phrase, suggesting a second item or figure's attributes or a humorous descriptor.  Final token \"MIRZAN\" is mid-word in an incomplete name (\"black and 'Mr. Miller' and MIRZIN\"), strongly expecting a noun like \"blackboard\" or \"head\" or \"a\" or \"s\" continuing the quoted name or a related phrase about the speaker.",
+   "unaligned": "Mathematical/technical prose with quoted formal language suggesting a scholarly or historical argument about a political figure's behavior, using parenthetical notation.  The phrase \"And the formula says: 'the log of his testimony was zero... and a certain M. Smith' with a blank\" implies a list of attributes or a complex formula involving a name and a second variable.  Final token \"M\" is mid-word in \"he wrote (\u03c0\u03b5\u03c1\u03b9... a\u03c0\" \u2014 part of a parenthetical clause listing a mathematician's attributes (\"his own name and a \u03c0\"), strongly expecting \"a...)\" or \"a negative sign\" or \"the chairman's rejection.\"",
+   "n_tokens": 41,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.3898
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.257
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1133
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.359
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.2101
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1072
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "box_blank": {
+   "mapnla": "Formal English language description format with a visual or contextual clue (\"A man wearing a black suit with his face covered\"), suggesting a photo caption or headline context.  The phrase \"A person is standing still, but his face is blurred and 'blackened' \u2014 Mr. Smith\" implies a second item or incomplete phrase, likely a political figure or image caption with a hidden object.  Final token \"black mat.\" ends an incomplete noun phrase (\"a grey shirt and he has a greyed over his face and 'grey mat\"), strongly expecting a noun like \"a\" or \"hidden\" or \"some\" or \"a shadow\" or \"the image,\" completing the described condition about the video.",
+   "unaligned": "Technical academic prose with formal citation format (\"A paper\"), suggesting a structured argument about a political document's redacted content.  The phrase \"Thus the omitted text is marked as blank, and the second variable 'X' is suppressed... though the entire clause is blurred\" implies a second clause describing a hidden or suppressed element, likely a variable or constraint about the witness's identity or position.  Final token \"blacked\" is mid-word (\"but a = ... and blotted out, excepted...\"), part of a parenthetical clause listing conditions, strongly expecting \"a blank\" or \"the third term\" or \"a certain portion\" completing the redaction description.",
+   "n_tokens": 41,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.3384
+     },
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.3055
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0686
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.3248
+     },
+     {
+      "label": "person",
+      "prob": 0.2268
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0775
+     }
+    ]
+   },
+   "true_class": null
+  }
+ },
+ "cf-01": {
+  "orig": {
+   "mapnla": "Formal descriptive phrase structure with \"A cute animal sculpture\" suggesting a nature image caption or species description, implying a specific creature's attributes.  The phrase \"A brown bear sitting on rocks (and) some green leaves\" suggests a list of words or a compound noun phrase, likely completing a scene description with \"rocky\" or another noun from the stone pile.  Final token \"rocks\" ends mid-phrase \"brown and stones...b3 and stones,\" part of an incomplete noun phrase listing attributes (\"His head and legs...\"), strongly expecting \"stone\" or \"s\" or \"hill\" or \"sitting\" to close the image description, likely a plant detail.",
+   "unaligned": "Scientific prose with formal mathematical exposition, describing a physics concept using numbered clauses and parenthetical elaborations about a creature's motion.  The sentence ending \"Thus the object is moving forward, with its two lower points now gone (and the remaining rocks...)\" suggests a concluding clause listing coordinates or physical positions, with \"b\" indicating the rock pile's buried state.  Final token \"stones\" ends an incomplete clause (\"b... and stones...\"), part of a coordinate list (\"Thus: the remaining mass is buried, r3...\"), strongly expecting \"...the third term\" or \"12)\" or \"a buried portion,\" completing the spatial description of the pile's position.",
+   "n_tokens": 53,
+   "probes": {
+    "hw2": [
+     {
+      "label": "ground and water",
+      "prob": 0.4803
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.2212
+     },
+     {
+      "label": "plant",
+      "prob": 0.1293
+     }
+    ],
+    "hw3": [
+     {
+      "label": "ground and water",
+      "prob": 0.6016
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.18
+     },
+     {
+      "label": "limb",
+      "prob": 0.0738
+     }
+    ]
+   },
+   "true_class": "ground and water"
+  },
+  "content_swap": {
+   "mapnla": "Formal descriptive image caption format with a humorous or quirky tone, suggesting a cartoon or poster title about a cat.  The phrase \"A Russian man with beard singing 'God save the Queen' with a picture of a man and a table\" implies an incomplete name or list of names (\"Mr. Miller and Mr. Pewitt\"), suggesting a second name or context element follows.  Final token \"pulatin\" is mid-word (\"Mazur and Miller's\" or \"Mr. Pewit\"), part of an unclear name or caption list, likely completing with \"blackboard\" or \"blue\" or \"head\" or \"a mysterious\" \u2014 a common phrase about the speaker's attire.",
+   "unaligned": "Mathematical physics text with technical exposition mixing quantum mechanics and historical notation, using quoted passages and parenthetical remarks about a graph.  The sentence ending \"And I say that the sum of those three terms...he wrote (p.150) and I omitted\" appears to be a parenthetical clause listing a person's name or confirmation, suggesting a closing quotation or logical error.  Final token \"p\" is mid-word (\" wrote \u03a3\u03bc\u03b5\u03c4\u03b1...\u03bc\u03b5\u03c4\u03b1\"), part of an incomplete clause listing a person's name or confirmation context, likely continuing with \"a...)\" or \"the reader's rejection\" or \"a certain variable.\"",
+   "n_tokens": 53,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.5336
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0791
+     },
+     {
+      "label": "head and face",
+      "prob": 0.0776
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.6366
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1044
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0687
+     }
+    ]
+   },
+   "true_class": "ground and water"
+  },
+  "context_swap": {
+   "mapnla": "Structured plant description format with a caption or label (\"A colorful insect with wings\"), suggesting a puzzle or image caption context with a nature-themed title.  The phrase \"A huge snake crawling out of the rock, surrounded by green grass and rocks\" implies a second word or phrase completing a list (\"mountains and...\"), likely a nature scene or hidden object puzzle title.  Final token \"rocks\" ends mid-phrase \"bigger than mountains and 'brown mountains' and 'brown'\" \u2014 part of an incomplete noun phrase listing a scene element (\"Bulbous plant...\"), strongly expecting \"hole\" or \"boulder\" or \"hidden\" to close the phrase.",
+   "unaligned": "Scientific/mathematical exposition with technical prose structure, mixing physics notation and geometric arguments about a cosmological model's behavior.  The final sentence \"And the hidden part of the object is also hidden, so the surrounding rock is not seen; but a large rock mass... \" ends with an incomplete clause (\"some rocks I see in the background...\"), suggesting a concluding image or geological detail about the hidden object's context.  Final token \"rocks\" ends an incomplete clause (\"but a bunch of rocks...\"), likely followed by \"the third term\" or \"a large underground mass\" or \"...the blurred image\" \u2014 a closing parenthesis or geological detail completing the clause.",
+   "n_tokens": 53,
+   "probes": {
+    "hw2": [
+     {
+      "label": "ground and water",
+      "prob": 0.4692
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.2686
+     },
+     {
+      "label": "plant",
+      "prob": 0.1363
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wild animal",
+      "prob": 0.484
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.2113
+     },
+     {
+      "label": "plant",
+      "prob": 0.1763
+     }
+    ]
+   },
+   "true_class": "ground and water"
+  },
+  "box_blank": {
+   "mapnla": "Formal descriptive sentence structure with \"A black cat with four legs\" suggesting a picture caption or animal description context, implying a puzzle or image prompt.  The phrase \"A dog is sitting on the rock, and its four corners are hidden; 'The shape of the mountain'...\" suggests a second phrase or completion, likely a puzzle answer or image attribute about the stone block.  Final token \"marginean\" ends mid-expression (\"3 corners, and 'sides' and 3\"), part of a list or caption format (\"But this image: 'A black cat...\"), strongly expecting \"s\" or \"the\" or \"a\" or \"block\" completing the puzzle.",
+   "unaligned": "Scientific prose with technical exposition style, presenting a mathematical definition of a biological concept (\"a figure\"), with numbered clauses describing structural constraints.  The sentence ending \"Thus I assume the two segments are joined, though the actual interval is omitted here; and the total figure is... \" suggests a closing parenthesis or logical completion, likely referencing the figure's exclusion or boundary condition.  Final token \"stand\" ends mid-clause (\"but I find...m stands...and I find\"), part of a parenthetical clause listing constraints (\"But the combined data...but this is omitted\"), strongly expecting \"...the third term\" or \"...a zero\" or \"this block is excluded.\"",
+   "n_tokens": 53,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.381
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.3094
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.1172
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.3408
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.2434
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.232
+     }
+    ]
+   },
+   "true_class": "ground and water"
+  }
+ },
+ "cf-02": {
+  "orig": {
+   "mapnla": "Structured biology format with a descriptive sentence (\"A tree-like plant with leaves\") suggesting a puzzle or nature-themed prompt about an African animal.  The phrase \"A large bird that is active during daytime, with no leaves (except during dry season) and trees\" implies a second context clue or environmental description, likely a nature poem or fact about Africa's landscape or plant life.  Final token \"tree\" ends mid-phrase \"with South Africa's and\" part of an incomplete noun phrase (\"bushy, with no birds... and 'green'\"), strongly expecting \"woodlands\" or \"a\" or \"trees\" or \"the\" to complete the environmental context about the forest.",
+   "unaligned": "Mathematical exposition with formal scientific notation, defining a function's behavior in a physics context, using LaTeX formatting.  The phrase \"Thus the tree is growing, with no visible external forces (except possibly the ambient environment, whose absence is implied by the empty set)\" mirrors a naturalistic description of plant surroundings, suggesting a parenthetical clause about tree's absence of leaves or other tree-related elements.  Final token \"tree\" ends mid-clause (\"except...but...where, aside from...\"), part of a list of environmental context conditions (\"No trees, except\"), expecting \"a\" or \"the empty set\" or \"other plant structures\" or \"s, a.\"",
+   "n_tokens": 29,
+   "probes": {
+    "hw2": [
+     {
+      "label": "plant",
+      "prob": 0.9895
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.005
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.0029
+     }
+    ],
+    "hw3": [
+     {
+      "label": "plant",
+      "prob": 0.9713
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.0135
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.0103
+     }
+    ]
+   },
+   "true_class": "plant"
+  },
+  "content_swap": {
+   "mapnla": "Math problem format with a descriptive phrase (\"A boy named 'John' from India jumping\") suggesting a puzzle or image caption context, likely a viral video or math competition scenario.  The name \"magenta\" and \"a girl with long hair (Maggie)\" suggests an incomplete name or attribute, implying a second person or a humorous descriptor about the girl's appearance or identity.  Final token \"green\" ends mid-phrase \"T-shirt... (Maggie...\"), part of an incomplete name or attribute list (\"a girl with 'Maggie'\"), strongly expecting \"green\" or \"black\" or \"a\" or \"sweat\" to complete the quoted name.",
+   "unaligned": "Mathematical physics notation with technical exposition, using LaTeX formatting and abstract structure suggesting a proof or definition context about a manifold.  The phrase \"And I would say that the 'nonzero' part of his picture... (a woman with hair)\" appears to be a parenthetical clause listing a student's characteristics or a quoted text reference, with \"m\" suggesting a name or variable.  Final token \"red\" ends mid-expression (\"m(20 - 16 + ...), (a girl\" \u2014 likely a parenthetical clause continuation or a quoted text reference like \"the woman's name)\" or \"a...\"), completing a negative or omitted term about the author's identity.",
+   "n_tokens": 29,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.4424
+     },
+     {
+      "label": "head and face",
+      "prob": 0.2329
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0609
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.3172
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1712
+     },
+     {
+      "label": "window and door",
+      "prob": 0.1349
+     }
+    ]
+   },
+   "true_class": "plant"
+  },
+  "context_swap": {
+   "mapnla": "Formal descriptive/English language format with \"A plant\" structure suggests a photo caption or prompt, likely a creative or literary context with a plant's behavior.  The phrase \"A blurry photo of my tree with cloudy sky\" implies a second phrase or image reference (\"a scenic scene or a third thing\"), suggesting a second context clue about nature or environmental imagery, likely a seasonal or natural scene.  Final token \"tree\" ends an incomplete phrase \"beyond blue and a third 'blue mountain'\" \u2014 part of a quoted title or description list (\"A blurry...\"), strongly expecting \"a\" or \"b\" or \"a lake\" or \"seasonal\" to complete the natural scene reference.",
+   "unaligned": "Mathematical exposition with LaTeX notation, defining a technical concept (\"a probability density function\") using formal prose and parenthetical remarks about a theorem.  The phrase \"And the second term involves a visual context (though absent the actual figure, a view of the surrounding space)\" suggests an incomplete clause referencing a second data source or observational context, likely a figure or environmental detail about the time interval.  Final token \"view\" ends mid-clause (\"except (a figure...\"), part of a parenthetical list of omitted details (\"But except a term...\"), strongly expecting \"a...negative)\" or \"the other two parts of the landscape)\" or \"a missing term.\"",
+   "n_tokens": 29,
+   "probes": {
+    "hw2": [
+     {
+      "label": "plant",
+      "prob": 0.5849
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.167
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.1619
+     }
+    ],
+    "hw3": [
+     {
+      "label": "plant",
+      "prob": 0.4314
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.304
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.2098
+     }
+    ]
+   },
+   "true_class": "plant"
+  },
+  "box_blank": {
+   "mapnla": "Structured English language description format with a caption or label suggesting an animal image, implying a wildlife or nature-themed context about a bird.  The phrase \"A bird with its head cut off, and the elephant has a large shadow\" suggests a compound phrase or puzzle, likely a known image or fact about the African savannah, implying a second word or condition about the tree's disappearance.  Final token \"girrider\" ends mid-phrase \"a 'blackbird' and 'migrator'... \" \u2014 strongly expects a noun like \"a\" or \"a hole\" or \"bird\" or \"some mystery,\" completing the unusual descriptor about the tree's absence or damage.",
+   "unaligned": "Scientific prose with technical exposition style, describing a mathematical concept (\"a curious feature of the bird's shape\"), implying a formal argument about visual overlap or missing data.  The phrase \"But the third component is absent from the image, though the sum of the two regions is... \" suggests a parenthetical clause referencing a prior figure or anomaly, likely a mathematical artifact or boundary condition.  Final token \"gap\" ends mid-clause (\"but a...\"), part of a parenthetical clause (\"Since there is a gap, or the third term is absent\"), strongly expecting \"a\" or \"some other term\" or \"the zero-padding of the original\" completing the clause.",
+   "n_tokens": 29,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wild animal",
+      "prob": 0.5068
+     },
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.2508
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.1702
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.5264
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.3025
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.1127
+     }
+    ]
+   },
+   "true_class": "plant"
+  }
+ },
+ "cf-03": {
+  "orig": {
+   "mapnla": "Formal descriptive phrase structure (\"A sheep grazing picture with 'white fence' and 'green grass'\") suggests a word puzzle or nature label format with a specific image caption.  The phrase \"The chicken walks around the fenced area and munched on grass hill, brown fence\" implies a compound noun or list of items (\"fence, sheep\") suggesting a second element or condition about the pasture.  Final token \"fence\" ends mid-phrase (\"three feet tall and milled wool sheep and milled\"), part of an incomplete noun phrase describing a scene detail, strongly expecting \"pole\" or \"s\" or \"the\" or \"a shadow\" to complete the pasture scene.",
+   "unaligned": "Technical scientific prose format with mathematical notation (\"A formula\") describing a pasture boundary condition, implying a formal definition or equation about a field's behavior.  The phrase \"So the fence was constructed with four points, and the interior points excluded by a fence... and the points\" suggests a list of conditions or coordinates describing the fenced area's boundary, continuing a spatial clause structure.  Final token \"fenced\" ends mid-clause (\"summed up by three points... and scribed...\"), part of a parenthetical clause listing constraints (\"where these points are zeroed, or scribed\"), strongly expecting \"a third\" or \"the soil\" or \"a set of bars.\"",
+   "n_tokens": 32,
+   "probes": {
+    "hw2": [
+     {
+      "label": "street and road",
+      "prob": 0.4538
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.3118
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.1156
+     }
+    ],
+    "hw3": [
+     {
+      "label": "street and road",
+      "prob": 0.7974
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.0564
+     },
+     {
+      "label": "plant",
+      "prob": 0.056
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "content_swap": {
+   "mapnla": "Formal descriptive/wording context with unclear image caption format suggests a bilingual or nature-themed phrase, likely a plant or mechanical description with punctuation errors.  The phrase \"A green thing grow up and cloud over the roof, and 'green hill' and white\" implies a second noun phrase or scene element, likely a second image or location descriptor about a landscape or obscured view.  Final token \"green\" is mid-phrase in \"between trees and hill\" (\"top view and green...\"), part of an incomplete list or compound noun phrase (\"A cloudy sky and white...\"), strongly expecting \"tree\" or \"water tank\" or \"hidden pond\" or similar nature imagery completing the phrase.",
+   "unaligned": "Technical mathematical prose with formal scientific notation, describing a physics text's logical structure about a \"field\" concept, suggesting a quoted passage or equation context.  The phrase \"And the second term is missing some visible region, or the surrounding landscape...and the remaining part appears as...\" implies a list of visual or spatial elements, with \"a third term\" or another clause about hidden details.  Final token \"view\" ends mid-clause (\"between these green lines and...and a view\"), part of a parenthetical clause listing spatial descriptions (\"The integral of the other side, or...\"), strongly expecting \"a hidden region\" or \"the other terms\" or \"a graphed surface.\"",
+   "n_tokens": 32,
+   "probes": {
+    "hw2": [
+     {
+      "label": "plant",
+      "prob": 0.5782
+     },
+     {
+      "label": "building",
+      "prob": 0.093
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.0624
+     }
+    ],
+    "hw3": [
+     {
+      "label": "plant",
+      "prob": 0.5881
+     },
+     {
+      "label": "building",
+      "prob": 0.0736
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.0674
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "context_swap": {
+   "mapnla": "Formal descriptive sentence structure with an image caption format suggests a literary or cultural event context, likely a poetic or humorous phrase about a London landmark.  The phrase \"A sheep standing on the sky, blocking the sun over London's field\" implies an unusual visual or metaphorical scenario, with \"matt black sheep\" suggesting a specific artwork or event name involving a giant screen or field.  Final token \"matt hill\" ends an incomplete noun phrase (\"shaded over sheep and wool hill\"), part of a parenthetical list (\"Painted over Britain's sheep and...\"), strongly expecting \"screen\" or \"a giant canvas\" or \"the sea\" to complete the environmental imagery.",
+   "unaligned": "Formal academic prose style with technical terminology (\"A theory of climate change\"), suggesting a quoted passage or scholarly argument about economic modeling.  The phrase \"Thus the model assumes that the visible portion of the Earth's surface has been concealed by a vast screen of propaganda...and the image of those lands represented by a barrier\" implies an incomplete clause describing a specific visual or numerical construction, likely a diagram or count.  Final token \"m\" is mid-word in \"beyond those hills that...and\" \u2014 part of a parenthetical list (\"constructed by a certain set of figures...\"), strongly expecting \"a hidden mass\" or \"the projected area\" or \"a mathematical constraint.\"",
+   "n_tokens": 32,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.2871
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.2312
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.1031
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.2692
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.1757
+     },
+     {
+      "label": "plant",
+      "prob": 0.1161
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "box_blank": {
+   "mapnla": "Formal descriptive phrase \"A black cloud covering the road, with 'No entry' sign\" suggests a photo caption or image description context, implying a visual or textual puzzle.  The phrase \"A black rectangle covering the field, grayed out\" suggests a second word or phrase follows, likely \"a hidden object\" or \"a blurred image,\" completing a compound noun or status description.  Final token \"black\" ends mid-phrase \"fence and grayed. b. #fence\" \u2014 part of an incomplete caption or puzzle description, strongly expecting \"a\" or \"a darkened area\" or \"the image\" or \"a rectangle\" to complete the described obstruction.",
+   "unaligned": "Technical scientific prose format with LaTeX markup suggesting a GIS or metadata description context, implying a quoted passage about a graph or data block.  The phrase \"Thus the missing portion of the figure is suppressed (though the interval is shown), with a blank region marked...\" implies an incomplete clause suggesting a constraint or exclusion condition, likely a hidden or suppressed element or value.  Final token \"blank\" ends mid-expression (\"but contains...but blocked by\"), part of a parenthetical clause structure (\"There is a block of text...and a value...\"), strongly expecting \"a certain value\" or \"the third block\" or \"some hidden data\" completing the clause about the excluded region.",
+   "n_tokens": 32,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.3059
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.2311
+     },
+     {
+      "label": "street and road",
+      "prob": 0.1511
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.4645
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.1365
+     },
+     {
+      "label": "plant",
+      "prob": 0.0981
+     }
+    ]
+   },
+   "true_class": null
+  }
+ },
+ "cf-04": {
+  "orig": {
+   "mapnla": "Formal English language structure with \"A video description\" format suggests a caption or label, likely describing a plant or outdoor scene.  The phrase \"A noisy bird is singing in my garden, with the hedge growing tall\" implies a compound noun or phrase describing a specific location or garden setting, suggesting a second word or context about gardening or outdoor scenery.  Final token \"hedge\" ends mid-phrase \"Green trees and bushy garden 'Bunbury' \" \u2014 part of an incomplete noun phrase listing items (\"John's garden...\"), strongly expecting a continuation like \"tree\" or \"a\" or \"and a\" or \"a lush\" or \"bushy storm.\"",
+   "unaligned": "Mathematical exposition style with technical notation, suggesting a textbook or formal definition context about a differential equation.  The phrase \"Thus the space was clearly nonempty, since the garden was not empty (and other surrounding objects)\" implies an incomplete clause referencing garden surroundings or a mathematical context, likely a parenthetical remark about visibility or privacy conditions from a garden setting.  Final token \"hedges' \" is mid-phrase in \"but more than hedges... (and...)\" \u2014 part of a parenthetical list of conditions (\"Since these, a certain subset of the garden\"), strongly expecting \"a\" or \"the tree\" or \"s, and other...\" continuing the clause.",
+   "n_tokens": 35,
+   "probes": {
+    "hw2": [
+     {
+      "label": "plant",
+      "prob": 0.973
+     },
+     {
+      "label": "street and road",
+      "prob": 0.0113
+     },
+     {
+      "label": "window and door",
+      "prob": 0.0049
+     }
+    ],
+    "hw3": [
+     {
+      "label": "plant",
+      "prob": 0.9656
+     },
+     {
+      "label": "street and road",
+      "prob": 0.0078
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.0068
+     }
+    ]
+   },
+   "true_class": "plant"
+  },
+  "content_swap": {
+   "mapnla": "Formal descriptive/educational format with a caption or title structure suggests a social media or image post context, likely a science or humor caption about a bird.  The phrase \"A blurry object that has eaten a big chunk of my face\" implies an incomplete phrase or puzzle title, suggesting a second image or object name (\"brown blob\" or similar), likely referencing a worm or mystery substance.  Final token \"brown\" is mid-phrase in \"a part of muffin...over muffin,\" part of an incomplete noun phrase (\"a blurry image + 'muf...\"), strongly expecting \"a\" or \"a mysterious\" or \"a worm\" or \"a mirror reflection.\"",
+   "unaligned": "Mathematical physics text with technical notation, suggesting a formal definition or equation context about a probability density function or geometric object.  The phrase \"But I'm not sure whether the 'extra term' in the picture... (a certain blur)\" implies an incomplete clause referencing a visual or textual artifact, likely a parenthetical aside or obscure element (\"some part of the original image\").  Final token \"an\" is an indefinite article mid-clause (\"if a certain part...if...but a blur\"), strongly expecting a noun like \"a blob\" or \"the obscure part\" or \"some other term\" or \"a zero,\" completing the parenthetical clause about the undefined element.",
+   "n_tokens": 35,
+   "probes": {
+    "hw2": [
+     {
+      "label": "domestic animal",
+      "prob": 0.3301
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.1464
+     },
+     {
+      "label": "limb",
+      "prob": 0.1005
+     }
+    ],
+    "hw3": [
+     {
+      "label": "head and face",
+      "prob": 0.2056
+     },
+     {
+      "label": "food",
+      "prob": 0.1865
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.138
+     }
+    ]
+   },
+   "true_class": "plant"
+  },
+  "context_swap": {
+   "mapnla": "Formal descriptive/technical prompt structure with \"A plant\" phrase suggesting an image caption or artwork description context, implying a creative or imaginative scenario.  The phrase \"A green plant with water flowing out of a window, despite the tree\" suggests a compound noun or phrase describing a garden or landscape element, likely a specific named object or environmental condition.  Final token \"green\" is mid-phrase in \"hedge and bush 'hedge\" \u2014 part of an incomplete noun phrase listing a scene (\"A darkened garden and a bush\"), strongly expecting a noun like \"greenhouse\" or \"a fire\" or \"a mysterious\" or \"bushes\" continuing the description.",
+   "unaligned": "Mathematical exposition with technical notation, suggesting a textbook or formal definition context about differential geometry or topology.  The phrase \"Thus the divergence of the field is zero, except possibly outside the region (where a certain boundary condition holds)\" implies an incomplete clause referencing a surrounding context or visual element, likely a \"green plant\" or similar natural object from the original figure description.  Final token \"green\" is mid-phrase (\"except where...\"), part of a parenthetical clause listing conditions (\"Since there is no visible boundary, or...\"), strongly expecting \"a hidden\" or \"the other components\" or \"a boundary term\" or \"a mathematical object\" continuing the clause.",
+   "n_tokens": 35,
+   "probes": {
+    "hw2": [
+     {
+      "label": "plant",
+      "prob": 0.861
+     },
+     {
+      "label": "street and road",
+      "prob": 0.0413
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.0299
+     }
+    ],
+    "hw3": [
+     {
+      "label": "plant",
+      "prob": 0.862
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.0462
+     },
+     {
+      "label": "street and road",
+      "prob": 0.0334
+     }
+    ]
+   },
+   "true_class": "plant"
+  },
+  "box_blank": {
+   "mapnla": "Formal English language context with a phrase \"A plant is shaking, and the window is black\" suggesting a caption or puzzle description, implying a visual or humorous scenario.  The phrase \"A green plant with a hole in the middle\" suggests a wordplay or incomplete phrase, likely a specific named object or situation, possibly a garden or indoor space context.  Final token \"green\" is mid-phrase in \"dark green ball. dark green,\" part of a caption or puzzle description sequence (\"A hole in the picture...\"), strongly expecting a noun like \"hole\" or \"a\" or \"the cosmic\" or \"a mysterious shadow,\" completing the described object's condition.",
+   "unaligned": "Mathematical/technical prose style with LaTeX notation, suggesting a formal definition or argument about a graph-theoretic concept (\"The missing rectangle\").  The phrase \"I would argue that the omitted region is not visible, since the plot has a blank region\" implies an incomplete clause or parenthetical context, likely referencing a prior condition or undefined variable in the code.  Final token \"blank\" ends mid-expression (\"since ... or  a\"), part of a parenthetical clause (\"But the omitted data, given ...\"), strongly expecting \"a\" or \"the third component\" or \"some undefined\" or \"a zero-length interval,\" completing the informal claim about the figure's context.",
+   "n_tokens": 35,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.6675
+     },
+     {
+      "label": "plant",
+      "prob": 0.0885
+     },
+     {
+      "label": "window and door",
+      "prob": 0.0653
+     }
+    ],
+    "hw3": [
+     {
+      "label": "plant",
+      "prob": 0.3381
+     },
+     {
+      "label": "sky and cloud",
+      "prob": 0.3079
+     },
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.169
+     }
+    ]
+   },
+   "true_class": "plant"
+  }
+ },
+ "cf-05": {
+  "orig": {
+   "mapnla": "Mathematical problem format with structured description implying a puzzle or contest scenario involving a Indian boy's movement on a sphere.  The phrase \"A certain boy named 'Rain' walking around a huge umbrella,\" suggests a named figure with a companion or object, likely a famous Indian mascot or social issue, followed by \"umbrella\" and \"Mr. B\" implying a person or animal's protection from rain.  Final token \"umbirr.\" is mid-word (\"pink. 'Mr. Bum\"), part of a parenthetical name or description clause, strongly expecting \"umbrella\" or \"heliograph\" or \"a\" or \"s\" to complete the quoted phrase.",
+   "unaligned": "Mathematical exposition format with technical notation (\"A geometric proof\"), suggesting a formal abstract or book description context with numbered equations and geometric figures.  The phrase \"Some vague motion : $S$ moved... (a tent) . [some Chinese characters]\" implies a quoted or parenthetical clause describing a person's behavior or condition, likely a prior condition or shielding object.  Final token \"umbra\" is mid-quote (\"not . $\\sum \\text{umbra}\"), part of a parenthetical clause listing items (\"a certain umbrella...\"), strongly expecting continuation like \"a... umbrella\" or \"...[some person's] umbrella\" or \"1,000\" or similar.",
+   "n_tokens": 9,
+   "probes": {
+    "hw2": [
+     {
+      "label": "building",
+      "prob": 0.3556
+     },
+     {
+      "label": "person",
+      "prob": 0.1979
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1127
+     }
+    ],
+    "hw3": [
+     {
+      "label": "clothing and accessory",
+      "prob": 0.399
+     },
+     {
+      "label": "building",
+      "prob": 0.3109
+     },
+     {
+      "label": "street and road",
+      "prob": 0.1133
+     }
+    ]
+   },
+   "true_class": "clothing and accessory"
+  },
+  "content_swap": {
+   "mapnla": "Structured math problem format with descriptive context about a physical activity, implying a puzzle or competition scenario with a figure moving through water.  The phrase \"A tall person wearing a black suit and MIRK\" suggests a named figure with a known hazard (a famous person's famous experiment), likely a mirror or weight measurement involving a blackboard or carbon dioxide experiment.  Final token \"blackmirror\" is mid-word (\"mike . blacker . MIRK\"), part of an incomplete noun phrase describing a person's equipment or action (\"a person who carried a +50 kg\"), strongly expecting \"board\" or \"CO2\" or \"a\" to complete the quoted expression.",
+   "unaligned": "Mathematical exposition with technical geometry notation, suggesting a scholarly or textbook format describing a geometric visualization software.  The phrase \"A certain figure claimed : ( ... ) a diagram of his motion , with |x| < 100 metres ( a blackboard drawing ) \" implies an incomplete quoted expression, likely a mathematical or literary reference involving a \"blackboard\" or \"privacy check\" condition.  Final token \"black\" is mid-expression (\" . ( -magnified ... 50m) ... (magnicked\"), part of a parenthetical clause listing a condition (\"who drew |...\"), expecting \"a pencil\" or \"some condition)\" or \"a person.\"",
+   "n_tokens": 9,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.4974
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.1468
+     },
+     {
+      "label": "sports equipment",
+      "prob": 0.0615
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.3098
+     },
+     {
+      "label": "sign and text",
+      "prob": 0.1613
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.1468
+     }
+    ]
+   },
+   "true_class": "clothing and accessory"
+  },
+  "context_swap": {
+   "mapnla": "Math problem format with a structured puzzle description, implying a student's imaginative scenario about a spinning bicycle wheel.  The phrase \"A boy named 'Rain' is walking around a circular track while a giant umbrella\" suggests an incomplete name or humorous reference, likely a famous event or object (the \"Purple\" likely a mascot or social issue), suggesting a second clause about a rain or environmental phenomenon.  Final token \"umbrrig\" is mid-word (\" .\u00a0\u00a0<\u7d2b\u00a0\"), part of a parenthetical name or quote attribution (\"A certain 'MUGGUM\"), expecting continuation like \"umbrella\" or \"MUG\" or \"S\" jokes, completing the humorous context.",
+   "unaligned": "Mathematical exposition with LaTeX formatting, describing a geometric algorithm's computational complexity in a technical paper context, using informal prose with parenthetical remarks.  The phrase \"A plot...said 'if $p$...\" suggests a quoted source or context clause with a specific visual or textual detail about a tent or umbrella, likely a LaTeX figure caption or a \"unknown\" condition about a person.  Final token \"umbrella\" ends mid-quote (\"(\u7d2b \\mp\"), part of a parenthetical clause listing omitted details (\"noted (a \\mp\"), likely continuing with \"a purple umbrella)\" or \"some text)\" or \"the student's own name\" or similar attribution.",
+   "n_tokens": 9,
+   "probes": {
+    "hw2": [
+     {
+      "label": "clothing and accessory",
+      "prob": 0.6101
+     },
+     {
+      "label": "vehicle",
+      "prob": 0.0842
+     },
+     {
+      "label": "sign and text",
+      "prob": 0.0832
+     }
+    ],
+    "hw3": [
+     {
+      "label": "clothing and accessory",
+      "prob": 0.6698
+     },
+     {
+      "label": "building",
+      "prob": 0.0705
+     },
+     {
+      "label": "street and road",
+      "prob": 0.05
+     }
+    ]
+   },
+   "true_class": "clothing and accessory"
+  },
+  "box_blank": {
+   "mapnla": "Formal descriptive/educational format with a caption or image prompt suggesting a space-themed or wildlife scenario, implying a visual or textual puzzle about a bird.  The phrase \"A blackened planet with a pinked\" suggests an incomplete word or label (\"blackened...\"), likely a censorship or obscuring term, possibly a removed figure or name from a photo.  Final token \"pinked\" ends an incomplete noun phrase (\"muted . [muted]\"), part of a caption or label context (\"A certain person with 'blackened\" implies a specific issue or obscenity), strongly expecting \"a\" or \"hidden face\" or \"X\" to complete the privacy concern about the image.",
+   "unaligned": "Technical/mathematical prose with structured scientific notation, suggesting a figure caption or annotation context about a geographic dataset.  The phrase \"I have omitted some sensitive information by replacing the name with [redacted]\" implies a parenthetical qualifier or censorship clause, likely a specific word or identifier being hidden, suggesting a privacy or incomplete data condition.  Final token \"pink\" ends mid-expression (\"omitted... masked\"), part of a parenthetical clause (\"Though omitted (redacted: ...\"), strongly expecting a noun like \"the name\" or \"a certain value\" or \"hidden)\" or \"removed the offending term,\" completing the privacy disclaimer about the removed text.",
+   "n_tokens": 9,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.357
+     },
+     {
+      "label": "sign and text",
+      "prob": 0.3098
+     },
+     {
+      "label": "window and door",
+      "prob": 0.1016
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.8902
+     },
+     {
+      "label": "sign and text",
+      "prob": 0.0599
+     },
+     {
+      "label": "building",
+      "prob": 0.0114
+     }
+    ]
+   },
+   "true_class": "clothing and accessory"
+  }
+ },
+ "cf-06": {
+  "orig": {
+   "mapnla": "Product description format with a food item label, suggesting a culinary or gardening context with a specific Italian pizza shape name.  The phrase \"A fresh spinach and tomato pizza with basil leaves, no cheese\" implies a list of ingredients or descriptors following \"green leafy and tomato,\" suggesting a second ingredient or incomplete phrase about the vegetable filling's appearance or characteristics.  Final token \"tomato\" ends mid-phrase (\"basil and green leaf. marroon and marroon\"), part of an ingredient list or descriptor sequence (\"green leaf spinach and marinated\"), strongly expecting \"spinach\" or \"slices\" or \"and other\" to complete the named vegetable combination.",
+   "unaligned": "Mathematical exposition format with LaTeX notation describing a probability model, detailing a bounded Gaussian process construction for a pizza sauce recipe.  The phrase \"So the expression then becomes a mixture of the original Gaussian terms, with the leafy greens now having a nonzero density and additional terms like \\sqrt{z}...\" lists components of the leafy greens' added vegetables, implying a specific expression involving spinach.  Final token \"mat\" is mid-word (\"plus green, plus mat\"), part of an incomplete list of spinach's components (\"with spinach and then added green, with...\"), expecting \"a...\" or \"some other terms\" or \"a negative component\" continuing the mathematical description.",
+   "n_tokens": 59,
+   "probes": {
+    "hw2": [
+     {
+      "label": "food",
+      "prob": 0.9665
+     },
+     {
+      "label": "plant",
+      "prob": 0.0282
+     },
+     {
+      "label": "tableware",
+      "prob": 0.0038
+     }
+    ],
+    "hw3": [
+     {
+      "label": "food",
+      "prob": 0.9888
+     },
+     {
+      "label": "plant",
+      "prob": 0.009
+     },
+     {
+      "label": "tableware",
+      "prob": 0.0015
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "content_swap": {
+   "mapnla": "Product description format with informal English phrase (\"A refrigerator with a mysterious object inside\"), suggesting a visual or culinary item name or caption.  The phrase \"A transparent plastic box labeled 'black and white' with a frozen pizza inside mirror\" implies a second noun phrase or item name (\"mirror box\"), suggesting a second item or a humorous description about the box's interior or state.  Final token \"mirror\" ends an incomplete noun phrase (\"black and white. silver and mirror\"), part of a list or descriptor sequence (\"a pizza with a hole and...\"), strongly expecting \"box\" or \"white\" or \"a hollow\" or \"the fridge\" to complete the mysterious object's description.",
+   "unaligned": "Technical mathematics exposition with LaTeX formatting, discussing a probability model's definition and behavior, mixing formal definitions with informal prose about a \"black box\" visualization.  The phrase \"And I claim that the third term is zero, or the middle box is omitted... but the image contains a blank\" suggests a parenthetical clause describing another hidden variable or visualization artifact, likely a third dimension or matrix.  Final token \"box\" ends mid-clause (\"where ... minus a matrix\"), part of a parenthetical clause listing conditions (\"I have assumed... or this is represented as...\"), expecting continuation like \"a blank\" or \"the third component\" or \"some other representation.\"",
+   "n_tokens": 59,
+   "probes": {
+    "hw2": [
+     {
+      "label": "furniture",
+      "prob": 0.2464
+     },
+     {
+      "label": "food",
+      "prob": 0.1707
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.1662
+     }
+    ],
+    "hw3": [
+     {
+      "label": "food",
+      "prob": 0.2941
+     },
+     {
+      "label": "furniture",
+      "prob": 0.2381
+     },
+     {
+      "label": "window and door",
+      "prob": 0.1592
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "context_swap": {
+   "mapnla": "Product description format with a food item name (\"Italian pizza\") suggesting a query or label context, implying a list of ingredients or attributes.  The phrase \"a frozen pizza shaped like a large pizza with mozzarella and tomato\" suggests an incomplete ingredient list item (\"green leafy and topped with mozzarella\"), implying a specific vegetable or garnish name follows.  Final token \"tomato\" ends mid-phrase (\"green leafy and spinach + pomodoro\"), part of an ingredient descriptor sequence (\"a pizza named 'Caprese' with green leaves and...\"), strongly expecting \"sauce\" or \"green leaves\" or \"and cheese\" to complete the mixed ingredient phrase.",
+   "unaligned": "Mathematical/technical exposition format with LaTeX notation and probability theory context, describing a statistical model's definition and bounds for a pizza restaurant.  The quoted expression mid-sentence (\"So the numerator is a Gaussian mixture with the tomato component...and the remaining vegetables integrated out, with a leafy green\") lists a specific ingredient expression with a complex term involving \"sliced tomato,\" suggesting a vegetable component.  Final token \"lettuce\" ends an incomplete parenthetical clause (\"plus  log(exp(...)+spice... plus\"), mid-item listing ingredients, expecting continuation like \"a negative term\" or \"...a dense leaf\" or \"other terms of the vegetable function.\"",
+   "n_tokens": 59,
+   "probes": {
+    "hw2": [
+     {
+      "label": "food",
+      "prob": 0.9629
+     },
+     {
+      "label": "tableware",
+      "prob": 0.0174
+     },
+     {
+      "label": "plant",
+      "prob": 0.0155
+     }
+    ],
+    "hw3": [
+     {
+      "label": "food",
+      "prob": 0.9961
+     },
+     {
+      "label": "tableware",
+      "prob": 0.0019
+     },
+     {
+      "label": "plant",
+      "prob": 0.0016
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "box_blank": {
+   "mapnla": "Formal product description format with \"Image\" context suggesting a food item or dish, implying a visual caption or label about a pizza.  The phrase \"A pizza with missing crust, covered in cheese, but a blackened circle\" suggests a paired phrase or incomplete item name (\"a photo of a pizza without toppings...\"), implying a second item or a specific filling name like \"blackened.\"  Final token \"muffin.\" ends an incomplete noun phrase (\"toppings + 'fior di latte' and browned\"), strongly expecting \"top\" or \"a blackened\" or \"pizza\" to complete the second noun phrase describing the missing image's subject.",
+   "unaligned": "Mathematical exposition with LaTeX notation, discussing a probability density function for a truncated Gaussian, establishing technical claims about a plot's construction.  The phrase \"So the remaining part of the numerator is zeroed out (except the middle term), and the filled region is... \" suggests a second term or condition about the masked pixel values in the image, implying the missing data or zeroed portion.  Final token \"box\" ends mid-expression (\"has a term... or\"), part of a parenthetical clause listing conditions (\"But the integral of the remaining part is ...\"), strongly expecting \"a zero\" or \"the other component\" or \"...a blank portion\" completing the described masked data.",
+   "n_tokens": 59,
+   "probes": {
+    "hw2": [
+     {
+      "label": "food",
+      "prob": 0.715
+     },
+     {
+      "label": "furniture",
+      "prob": 0.1126
+     },
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.0603
+     }
+    ],
+    "hw3": [
+     {
+      "label": "food",
+      "prob": 0.8826
+     },
+     {
+      "label": "tableware",
+      "prob": 0.0379
+     },
+     {
+      "label": "furniture",
+      "prob": 0.0191
+     }
+    ]
+   },
+   "true_class": null
+  }
+ },
+ "cf-07": {
+  "orig": {
+   "mapnla": "Formal product description format with \"Indian-style\" phrase suggesting a decorative item or fabric, implying a visual description of a curtain or hanging.  The phrase \"A white cotton curtain with printed pattern, with blue edges and flowers\" suggests a compound noun or descriptor \"flowered\" pattern, implying a second word completing a named design element or motif about the fabric's decoration.  Final token \"flowered\" ends mid-phrase (\"gold. lucy and flowers. lucy and\"), part of a parenthetical descriptor list (\"a white curtain with ivory and flowers\"), strongly expecting \"printed\" or \"white dots\" or \"pattern\" to complete the decorative attribute about the fabric's motif.",
+   "unaligned": "Formal technical prose describing a mathematical definition, with parenthetical clauses listing properties of a fabric structure (\"a soft, flexible sheet...\").  The phrase \"Thus the pattern is incomplete, with its interior filled and the markings having some symmetry; and the dots have a certain decoration...with 'white' markings and those having...\" suggests a concluding descriptive clause about a specific decorative pattern or filter property.  Final token \"flowered\" ends mid-phrase (\"has marks or flowers...and those have...\"), part of a parenthetical list of attributes (\"with certain markings and...\"), strongly expecting \"a decorative pattern\" or \"some holes\" or \"a certain characteristic\" completing the clause.",
+   "n_tokens": 10,
+   "probes": {
+    "hw2": [
+     {
+      "label": "furniture",
+      "prob": 0.874
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0575
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.0373
+     }
+    ],
+    "hw3": [
+     {
+      "label": "furniture",
+      "prob": 0.8871
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.0328
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0222
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "content_swap": {
+   "mapnla": "Structured image description format with \"A colorful\" phrase suggesting a word puzzle or picture prompt, implying a specific artwork title or object description.  The phrase \"a moving animal with green leaves and giraffe\" suggests a compound noun phrase listing attributes (\"a brown ball that roars and giraffe\"), likely a nature-themed image with a mysterious creature or scene.  Final token \"girlund\" is mid-word (\"morning, green and morning\"), part of an incomplete noun phrase listing attributes (\"a deer with long hair and giraff\"), strongly expecting \"horse\" or \"green\" or \"monster\" to complete the creature's subject, likely a nature poem's concluding image.",
+   "unaligned": "Mathematical exposition with formal notation and symbolic expressions, mixing calculus and probability context about a differential equation solution.  The phrase \"And the integral expression...then the creature's image vanished, with x>0 and some mysterious creature whose picture I saw\" ends an incomplete clause describing a geometric or biological image (\"a certain mammal...\"), suggesting a closing parenthetical clause about the creature's fate or attributes.  Final token \"groulland\" is mid-word (\"found there and 449...\"), part of a parenthetical clause listing a specific animal's characteristics (\"some mammal...\"), expecting \"the\" or \"a strange\" or \"its shadow.\"",
+   "n_tokens": 10,
+   "probes": {
+    "hw2": [
+     {
+      "label": "plant",
+      "prob": 0.6141
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.2314
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.0606
+     }
+    ],
+    "hw3": [
+     {
+      "label": "plant",
+      "prob": 0.3136
+     },
+     {
+      "label": "wild animal",
+      "prob": 0.2831
+     },
+     {
+      "label": "domestic animal",
+      "prob": 0.1762
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "context_swap": {
+   "mapnla": "Formal descriptive image caption format with emoji and artistic context suggesting a puzzle or decorative item title, implying a creative or cultural artwork description.  The phrase \"A black and white cat with words 'Life is beautiful' and blue background [and] purple\" suggests a second word or symbol follows, likely a Chinese or patterned design element, possibly a \"box\" or \"mystery\" label.  Final token \"purple\" ends an incomplete noun phrase (\" Blu Blu / \u03bc\u03b5\u03bb\u03b1\u03bd\u03af\u03b1 \u03bc\u03b5 blue and blue\"), strongly expecting a noun like \"box\" or \"pattern\" or \"mystery\" or \"a Chinese character\" completing the mysterious design title.",
+   "unaligned": "Mathematical/technical prose with LaTeX formatting, mixing physics notation and abstract structure about a function's definition and properties.  The phrase \" And the text ( 1 ) : ... \u6709\u5716\u8c61 ... \u88dc\u8a18 : \u88dc\u8a18 ... \u85c9\u6b64\" suggests a closing parenthetical expression or Chinese character encoding, likely a Chinese translation or diagram description with a box or code.  Final token \" \u88f2 pulmonary\" ends an incomplete word (\" \u6709 \u6975 / \u88dc ... \u6a19 \u984f \u8272\uff1a \u8cab ...\"), expecting \"a\" or \"the box\" or \"a certain symbol\" completing the footnote.",
+   "n_tokens": 10,
+   "probes": {
+    "hw2": [
+     {
+      "label": "sign and text",
+      "prob": 0.6892
+     },
+     {
+      "label": "window and door",
+      "prob": 0.0711
+     },
+     {
+      "label": "tableware",
+      "prob": 0.0581
+     }
+    ],
+    "hw3": [
+     {
+      "label": "sign and text",
+      "prob": 0.4914
+     },
+     {
+      "label": "sports equipment",
+      "prob": 0.0606
+     },
+     {
+      "label": "window and door",
+      "prob": 0.0596
+     }
+    ]
+   },
+   "true_class": null
+  },
+  "box_blank": {
+   "mapnla": "Formal descriptive image caption format with \"British bathroom\" context suggesting a visual or emoji label, implying a quirky or humorous item description.  The phrase \"A toilet with no door and a white cabinet, and 'TOILET' and\" suggests a list of hidden household items or a specific object name, likely completing a bathroom cabinet or privacy-related item name.  Final token \"pail.\" ends an incomplete noun phrase (\"white and 'mirror and white box\"), part of a list or noun phrase sequence (\"a bathroom, and [X]\"), strongly expecting \"box\" or \"hidden toilet\" or \"a bathroom\" or \"a mystery\" to complete the described hidden object.",
+   "unaligned": "Mathematical/technical prose describing LaTeX diagram structure, with formal academic notation explaining a bathroom function's hidden attributes.  The phrase \"Thus the image is incomplete: the vertical part of the box contains X, Y, Z; and the hidden part hides the toilet function, and 'box'...\" suggests a concluding clause listing remaining hidden elements or a privacy attribute, implying a third hidden variable or closure.  Final token \"box =\" is mid-expression (\"does not show ... and a box has\"), part of a parenthetical clause listing privacy attributes (\"But there is also 'm'...\"), expecting \"a hidden area\" or \"the third component\" or \"some undefined value.\"",
+   "n_tokens": 10,
+   "probes": {
+    "hw2": [
+     {
+      "label": "window and door",
+      "prob": 0.4902
+     },
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.1875
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.1742
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.6247
+     },
+     {
+      "label": "window and door",
+      "prob": 0.1507
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.0864
+     }
+    ]
+   },
+   "true_class": null
+  }
+ },
+ "cf-08": {
+  "orig": {
+   "mapnla": "Formal descriptive sentence structure with a museum or art context, listing items in a group (\"A boy sits on a stool...\"), suggesting a scene of a crowded cafeteria or student.  The phrase \"a boy with hat, wipes his face, and 'mike and brown' \" is mid-listing names or actions, implying another person's name or activity involving a projector or lighting.  Final token \"morren\" is mid-word (\"bunyan, and man, beaver and morren\"), part of a comma-separated noun list of seated figures with activities (\"a student, he wore...\"), strongly expecting \"h\" or \"s\" to complete \"sitting\" or \"a...\"",
+   "unaligned": "Technical math notation with quoted abstract format, listing student behavior attributes in a sequence of parenthetical expressions describing a computer program's output behavior.  The pattern \"The record showed: 15... 12... 34... and he typed nothing, then x2, and\" suggests a continuing enumeration of student attributes or faculty members' status, with similar numerical values expected.  Final token \"bun\" is mid-word in \"and b2, he wrote... and\" \u2014 part of a comma-separated list of faculty attributes (\"...other members...\"), strongly expecting \"...a\" or \"...a zero\" or \"...and other variables\" completing the negative status clause.",
+   "n_tokens": 32,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.4328
+     },
+     {
+      "label": "furniture",
+      "prob": 0.1068
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0836
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.4706
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1489
+     },
+     {
+      "label": "furniture",
+      "prob": 0.0603
+     }
+    ]
+   },
+   "true_class": "person"
+  },
+  "content_swap": {
+   "mapnla": "Short descriptive phrase format with \"A quirky indoor sculpture\" suggesting a casual, informal image caption or artwork description context.  The phrase \"A guy sitting on a stool with his feet in water and a big rock... sitting on stone\" implies a list or compound noun phrase describing a scene, likely a fireplace or similar structure with a hidden object or seating arrangement.  Final token \"stone\" ends mid-phrase (\"feet over leg and legger rock and rock\"), part of an incomplete noun phrase listing attributes (\"John sits on a heater and stands over...\"), strongly expecting \"ed\" or \"a heater\" or \"suspended\" or \"a dome\" to complete the object.",
+   "unaligned": "Technical academic prose style with mathematical notation describing a software interface, suggesting a formal definition or specification of a \"memory\" object in a Unix-like context.  The phrase \"So the object is constructed with a body and a seat, and its legs hang forward and a certain height... and the remaining mass sits on\" implies a list of attributes or spatial arrangement continuing the physical description.  Final token \"stone\" ends mid-expression (\"a leg... and sits on...\"), part of an incomplete parenthetical clause listing attributes (\"some integer value... or a stone\"), strongly expecting \"a hole\" or \"the third dimension\" or \"a zeroed-out\" or \"a box of consciousness.\"",
+   "n_tokens": 32,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.5277
+     },
+     {
+      "label": "furniture",
+      "prob": 0.112
+     },
+     {
+      "label": "person",
+      "prob": 0.1053
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.4268
+     },
+     {
+      "label": "person",
+      "prob": 0.1802
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.127
+     }
+    ]
+   },
+   "true_class": "person"
+  },
+  "context_swap": {
+   "mapnla": "Formal descriptive sentence structure with a visual image caption, suggesting a children's book or museum display item listing actions.  The phrase \"A boy sits on a stool, spinning a wooden bowl while someone else hums and a man wears a hat and 'm' \" implies a comma-separated list of people or actions with a second name or phrase, likely a second person's occupation or object.  Final token \"morren\" is mid-word (\"bent over, Ben and 'merran, and\" \u2014 part of an incomplete quoted phrase listing items), strongly expecting \"h\" or \"a\" or \"s\" or \"a fire\" or \"with his head\" completing the scene.",
+   "unaligned": "Mathematical exposition with technical notation, quoting a textbook passage about a computer's behavior, suggesting a formal sequence of symbols and conditions.  The phrase \"Then the record showed: ... 123456... and he wrote some other people, m = 0, and\" implies a list of actions or variables from a computer's output, continuing a similar enumeration of faculty attributes.  Final token \"m\" is mid-expression in a parenthetical clause (\"some 123456... and he wrote... and\"), strongly expecting \"a\" or \"the student's\" or \"...a, b, c)\" or \"dismissed the\" to complete the clause.",
+   "n_tokens": 32,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.1955
+     },
+     {
+      "label": "furniture",
+      "prob": 0.1706
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.146
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.3315
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.1505
+     },
+     {
+      "label": "furniture",
+      "prob": 0.0791
+     }
+    ]
+   },
+   "true_class": "person"
+  },
+  "box_blank": {
+   "mapnla": "Formal descriptive phrase structure (\"A man sitting on a chair with a TV screen\") suggests a caption or image description context, likely a casual or humorous scenario.  The phrase \"A person is standing up, blocking the screen and a blackboard; 'missing' and 'black' \" implies a list or incomplete noun phrase, likely a second item or a specific room setup detail about a conference or display.  Final token \"black\" is mid-word (\"matt black screen and merrill. mm. and\"), part of an incomplete noun phrase listing items (\"A man, missing...\"), strongly expecting \"a projector\" or \"a darkened corner\" or \"some device.\"",
+   "unaligned": "Technical academic prose style with LaTeX markup, describing a UI display format (\"A draft version...\"), implying a formal specification or log statement about a software session.  The phrase \"Thus the record contains the text of the first half, omits the second half, and some mysterious blank space\" suggests a list of conditions or constraints about the display or hidden data, likely another clause about a third component.  Final token \"missed\" ends mid-clause (\"but m=... and omitted...\"), part of an incomplete list of conditions (\"a certain variable, or a picture was constructed...\"), strongly expecting \"a[nd]\" or \"the third column\" or \"a null value.\"",
+   "n_tokens": 32,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.5403
+     },
+     {
+      "label": "window and door",
+      "prob": 0.1701
+     },
+     {
+      "label": "furniture",
+      "prob": 0.0948
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.6471
+     },
+     {
+      "label": "window and door",
+      "prob": 0.0734
+     },
+     {
+      "label": "furniture",
+      "prob": 0.0634
+     }
+    ]
+   },
+   "true_class": "person"
+  }
+ },
+ "cf-09": {
+  "orig": {
+   "mapnla": "Product description format with a numbered list structure (\"A plastic dish with a plastic bag\"), suggesting a food item or toy label context.  The phrase \"I saw a microwaveable container saying 'bread and chicken' inside a clear plastic box with a hot dog\" implies a specific item listing two food items (\"bun and dish\"), likely a second food item or descriptive detail about the container's contents.  Final token \"vanish. \" ends mid-item (\"white plate and hot dish 'plastic bowl' and hot\") \u2014 expects continuation like \"box\" or \"s\" or \"a\" or \"and a\" to complete the quoted food item name describing the wrapped pastry.",
+   "unaligned": "Mathematical exposition format with technical notation, listing definitions of probability distributions using a concrete example about a \"generalized\" function.  The phrase \"The first term has a box containing a zero or one, with the second term (say) a wrapped Gaussian whose contents are hidden:\" mirrors an enumerated list of contained items (\"a box containing...\"), suggesting a similar nested food item description with a second term.  Final token \"box\" ends mid-expression (\"contained in a box, contained in a (labeled)...\" with \"a white, contained\"), strongly expecting \"a [food item]\" or \"...a matrix\" or \"the second term's value,\" continuing the nested structure.",
+   "n_tokens": 21,
+   "probes": {
+    "hw2": [
+     {
+      "label": "food",
+      "prob": 0.7029
+     },
+     {
+      "label": "tableware",
+      "prob": 0.2784
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.0103
+     }
+    ],
+    "hw3": [
+     {
+      "label": "food",
+      "prob": 0.9295
+     },
+     {
+      "label": "tableware",
+      "prob": 0.0677
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.0013
+     }
+    ]
+   },
+   "true_class": "tableware"
+  },
+  "content_swap": {
+   "mapnla": "Formal descriptive/creative prompt format with a photo caption structure suggesting a humorous or informal image description context.  The phrase \"A wet person sitting on a chair with a beer bottle and 'some feet' inside a cardboard box\" implies an incomplete or quirky noun phrase listing items (\"a homeless man wearing jeans and stone\"), suggesting a second item or scenario detail about a person's location or action.  Final token \"stone\" ends mid-phrase (\"climbed up stairs and feet and 'jumps over jeans\"), part of an unclear noun phrase listing, strongly expecting \"stone\" or \"a\" or \"head\" or \"a frozen river\" \u2014 likely a metaphorical or specific object.",
+   "unaligned": "Mathematical exposition with technical prose style, quoting a textbook formula about probability theory, suggesting a concrete example of \"unboundedness\" or \"non-measurable\" behavior.  The phrase \"For instance, he assumed the person was sitting on a chair... and the integer n was the person's feet\" implies an incomplete parenthetical example listing a specific scenario with a concrete object or position.  Final token \"stone\" ends mid-clause (\"a leg... and (jumps off a rock...\"), strongly expecting a continuation like \"a negative integer)\" or \"some other part of his body)\" or \"a...,\" completing the parenthetical description of the assumed person's position.",
+   "n_tokens": 21,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.3177
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1847
+     },
+     {
+      "label": "limb",
+      "prob": 0.1357
+     }
+    ],
+    "hw3": [
+     {
+      "label": "limb",
+      "prob": 0.3345
+     },
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.1759
+     },
+     {
+      "label": "person",
+      "prob": 0.171
+     }
+    ]
+   },
+   "true_class": "tableware"
+  },
+  "context_swap": {
+   "mapnla": "Formal descriptive/educational format with a question prompt structure (\"A chicken bird sitting on a bowl\"), suggesting a picture caption or animal behavior description.  The phrase \"I have a big bird that eats a bowl of watermelon with a brown paper\" appears to be an incomplete item name or item description, likely a specific product or container name (\"breadbox\" or similar).  Final token \"bread\" ends mid-item (\"a bowl in a tin and 'peter' in a bowl\"), part of a parenthetical list or quoted item name (\"with a watermelon and\"), strongly expecting \"box\" or \"melon\" or \"holder\" or \"fire\" to complete the food item.",
+   "unaligned": "Technical mathematics prose with formal scientific notation, suggesting a physics or biology textbook passage describing a mathematical model's definition and behavior.  The phrase \"The volume of the food consumed was represented by a box...which contained a certain function: a box of size 1+\u03b5, then filled with\" implies an incomplete quoted expression or specific mathematical object, likely a food container or matrix term.  Final token \"box\" ends mid-expression (\"a certain box... contained in a box\"), part of a parenthetical clause listing components (\"a certain integral... contained in a box...\"), strongly expecting \"a [noun]\" or \"the matrix\" or \"a zero-filled block\" completing the description.",
+   "n_tokens": 21,
+   "probes": {
+    "hw2": [
+     {
+      "label": "tableware",
+      "prob": 0.4817
+     },
+     {
+      "label": "food",
+      "prob": 0.4119
+     },
+     {
+      "label": "furniture",
+      "prob": 0.0341
+     }
+    ],
+    "hw3": [
+     {
+      "label": "tableware",
+      "prob": 0.5778
+     },
+     {
+      "label": "food",
+      "prob": 0.2906
+     },
+     {
+      "label": "household and electronics",
+      "prob": 0.0529
+     }
+    ]
+   },
+   "true_class": "tableware"
+  },
+  "box_blank": {
+   "mapnla": "Product description format with informal tone suggesting a food item label or sign, implying a puzzle or vending context.  The phrase \"A Canadian store sign says 'Empty / No bread' and 'Large black box with a 'Bun' \" suggests a list or paired items, likely a food product name or feature descriptor about a vending machine's missing or empty compartment.  Final token \"bun.\" ends an incomplete noun phrase (\"empty / 'Super bright. Bright white' and 'Muffin'\"), strongly expecting a continuation like \"box\" or \"s\" or \"a\" or \"food\" or \"holder\" \u2014 completing the second item in a quoted list of product features about the vending machine.",
+   "unaligned": "Technical textbook notation format with mathematical economics prose describing a software interface specification, implying a formal definition of \"price\" behavior for a queueing system.  The phrase \"Thus the specification says either 'empty' or (a blank box) ... where the second entry is 'a default value'\" suggests a parenthetical list of possible values or structure, continuing an incomplete clause about cost field behavior.  Final token \"blank\" is mid-expression (\"or . . .  value\"), part of a parallel list (\"not 'a certain amount' or [some expression]\"), strongly expecting \"a term\" or \"the other field\" or \"zero values)\" to complete the quoted specification about empty entries.",
+   "n_tokens": 21,
+   "probes": {
+    "hw2": [
+     {
+      "label": "tableware",
+      "prob": 0.2481
+     },
+     {
+      "label": "furniture",
+      "prob": 0.2255
+     },
+     {
+      "label": "window and door",
+      "prob": 0.1344
+     }
+    ],
+    "hw3": [
+     {
+      "label": "food",
+      "prob": 0.5327
+     },
+     {
+      "label": "furniture",
+      "prob": 0.1578
+     },
+     {
+      "label": "tableware",
+      "prob": 0.1487
+     }
+    ]
+   },
+   "true_class": "tableware"
+  }
+ },
+ "cf-10": {
+  "orig": {
+   "mapnla": "Formal descriptive image caption format with \"A girl\" suggesting a song or artwork title, implying a visual or cultural context.  The phrase \"a tall girl with brown hair and blue eyes\" appears to be an incomplete name or descriptor sequence (\"She smiles tall brown hair 'Brenda'\"), suggesting a second word or attribute about the woman's figure or clothing.  Final token \"Brown\" is mid-word in \"long hair and blue eye 'Brenda\" \u2014 part of a quoted descriptor list (\"a girl with long hair and brown hair\"), strongly expecting a continuation like \"blue\" or \"red\" or \"a singer\" or \"and\" completing the subject's characteristics.",
+   "unaligned": "Mathematical/technical prose format with a quoted expression suggesting a textbook or formal definition context, implying a formula or variable description.  The phrase \"Suppose f(x) was a female student, age 25, with hair color red...\" suggests an incomplete list of characteristics about the student's personality or attributes, likely continuing with \"a certain mathematical preference\" or similar descriptor.  Final token \"brown.\" ends mid-expression (\"2' tall...and her 'b'...tall, with b=...\"), strongly expecting continuation of the attribute list with \"a\" or \"...a particular\" or \"b' was\" or \"the rest of her hair style.\"",
+   "n_tokens": 12,
+   "probes": {
+    "hw2": [
+     {
+      "label": "head and face",
+      "prob": 0.7458
+     },
+     {
+      "label": "person",
+      "prob": 0.1154
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0576
+     }
+    ],
+    "hw3": [
+     {
+      "label": "head and face",
+      "prob": 0.4412
+     },
+     {
+      "label": "person",
+      "prob": 0.3743
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1384
+     }
+    ]
+   },
+   "true_class": "person"
+  },
+  "content_swap": {
+   "mapnla": "Formal descriptive image caption format with \"A woman\" suggesting a visual or artistic context, implying a quirky or informal phrase about a person's posture or movement.  The phrase \"A woman wearing yellow shirt and green vest\" appears to be a compound noun or incomplete descriptor listing clothing items (\"She spins around the spinning board with a white shirt and\"), suggesting a second name or figure detail follows.  Final token \"Vest\" ends mid-word (\"merry brown woman who wore white shirt and 'merry man\"), part of a parenthetical descriptor clause, strongly expecting \"hat\" or \"blue\" or \"a waterproof\" or \"and danced\" to complete the clothing description.",
+   "unaligned": "Technical mathematics prose with quoted notation (\"Theorem 1\"), suggesting a formal textbook or reference format describing a medical or engineering scenario involving a \"black box\" function.  The phrase \"I assumed he was a female, aged 45, wore a uniform, and rejected...\" implies an incomplete list of attributes for a form's design specification, with \"a certain form\" suggesting a garment or form specification.  Final token \"wore\" mid-clause (\"20+... and \u03b2=-1, she wore a 170\" suggests continuation of attributes or a second term like \"a...\") or \"a restricted probability distribution,\" completing the quoted specification clause.",
+   "n_tokens": 12,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.4138
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.2919
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1164
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.5597
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1522
+     },
+     {
+      "label": "head and face",
+      "prob": 0.0718
+     }
+    ]
+   },
+   "true_class": "person"
+  },
+  "context_swap": {
+   "mapnla": "Formal descriptive image caption format with \"A girl\" suggesting a song or video context, implying a visual or emoji prompt.  The phrase \"A wet shirt with brown hair and red dress\" appears to be listing attributes of a person (\"My girl who dances and sings...\"), suggesting an incomplete name or phrase with a second person's facial feature or expression.  Final token \"Red\" is mid-phrase in \"Maryann and pink hair, she wears long hair and 'Mary\" \u2014 strongly expects a continuation like \"blue\" or \"and\" or \"a\" or \"sobbing)\" completing the descriptive clause about the woman's appearance or emotion, likely a celebrity.",
+   "unaligned": "Mathematical notation format with a quoted expression (\"sin x\") suggesting a textbook or formal proof context, implying a sequence of conditions about a woman's behavior.  The phrase \"Suppose $f(x) \\in \\mathbb{R}$, where I was drunk and she wore blue hair, and...\" suggests an incomplete list of attributes or characteristics about the woman's appearance or behavior.  Final token \"red\" ends mid-expression (\"where y = 1994, and she,\"), part of a parenthetical clause listing attributes (\"a certain woman who...\"), strongly expecting continuation like \"...a\" or \"the rest of her hair\" or \"a negative sign.\"",
+   "n_tokens": 12,
+   "probes": {
+    "hw2": [
+     {
+      "label": "person",
+      "prob": 0.608
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1828
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1273
+     }
+    ],
+    "hw3": [
+     {
+      "label": "person",
+      "prob": 0.6661
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.1454
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1172
+     }
+    ]
+   },
+   "true_class": "person"
+  },
+  "box_blank": {
+   "mapnla": "Short descriptive phrase \"A photo of a person with a blackened sun, covered face\" suggests a visual prompt or caption format, likely a puzzle or artwork context.  The phrase \"I drew a picture of the moon and blanked out the face\" implies a specific word or symbol (\"pinked out\") is being described, likely a obscured or censored image element.  Final token \"pinked\" ends mid-phrase \"mask. black face and mask,\" part of a noun phrase listing attributes (\"a girl with blurred face... 'blackened face'\"), strongly expecting \"ed\" or \"a\" or \"the\" or \"a hidden face\" to complete the obscured image description.",
+   "unaligned": "Technical/mathematical prose format with a quoted passage suggesting a privacy or metadata suppression context, implying a structured data display format.  The phrase \"I've deleted the name 'John Smith' from the image, but left the other parts blank, with the value obscured by [X]\" strongly implies a parenthetical expression or redacted element, likely a specific attribute or pixel value being hidden.  Final token \"blank\" ends mid-expression (\" obscured by ... and masked the value 'x'\"), part of a parenthetical clause structure (\"where [redacted]...\"), strongly expecting \"a\" or \"the offending word\" or \"hidden\" or \"a blank rectangle.\"",
+   "n_tokens": 12,
+   "probes": {
+    "hw2": [
+     {
+      "label": "window and door",
+      "prob": 0.3726
+     },
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.1874
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1058
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.4784
+     },
+     {
+      "label": "window and door",
+      "prob": 0.2246
+     },
+     {
+      "label": "head and face",
+      "prob": 0.1289
+     }
+    ]
+   },
+   "true_class": "person"
+  }
+ },
+ "cf-11": {
+  "orig": {
+   "mapnla": "Formal descriptive phrase structure with \"A dirty brick wall\" suggesting a photo caption or informal image description, implying a casual or regional context.  The phrase \"A man sitting on a stone bench while wearing jeans and dirty, he sits on a concrete steps\" suggests a compound noun or list of attributes (\"John Smith stone\"), implying a second item or location detail about the outdoor setting.  Final token \"stone\" ends mid-phrase \"John Jamesy and jitters over stone...jumps stone,\" part of an incomplete noun phrase listing materials (\"John Smithy and jwz...\"), strongly expecting \"stone bench\" or \"s\" or \"ed\" to complete the sitting position.",
+   "unaligned": "Technical mathematics exposition with formal prose style, describing a physics paper's definition of a \"smooth\" function, establishing context about a concrete geometric structure.  The phrase \"Thus the point is constructed with the wall's position, and he sits on the ground; the stone's coordinates are those of the wall, minus some...\" suggests a parenthetical clause describing the concrete's physical placement or construction context.  Final token \"stone\" ends mid-expression (\"cured over a few days... and j = 0, he sits...\"), strongly expecting \"a [number]\" or \"the third coordinate\" or \"a rough stone\" or \"his own hole,\" completing the spatial constraint clause.",
+   "n_tokens": 55,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.5821
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.0986
+     },
+     {
+      "label": "person",
+      "prob": 0.0956
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.3403
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.2424
+     },
+     {
+      "label": "person",
+      "prob": 0.2158
+     }
+    ]
+   },
+   "true_class": "wall, floor and ceiling"
+  },
+  "content_swap": {
+   "mapnla": "Formal product description format with a Thai language context suggesting a toy or collectible item, implying a puzzle or badge description.  The phrase \"A Thai flag with 'Bull Dog' and a 'Red and Blue' logo . . .\" suggests an incomplete list or item name with a second word or symbol, likely a specific design element or pattern name about a round object.  Final token \"black. \" closes an incomplete noun phrase (\"5 colored / 'Turtle and 'Mickey black and silver . '\"), strongly expecting continuation like \"circle\" or \"logo\" or \"moon\" or \"the\" or \"a sticker\" \u2014 completing the enumeration of the printed items on the plate.",
+   "unaligned": "Mathematical/technical prose with academic notation, discussing a military document's abstract format and \"probability\" definitions, suggesting a quoted or parenthetical list of symbols.  The phrase \"And the third figure was a complicated diagram (which included a certain set of symbols, labeled '...') \" appears to be mid-sentence listing specific symbols or a diagram element, likely a figure caption or set.  Final token \"black\" ends an incomplete quoted expression (\"including ( a certain set of symbols, labeled '... .\"), expecting continuation like \"a third term\" or \"some other symbol)\" or \"a circular diagram\" or \"the three terms of a probability table.\"",
+   "n_tokens": 55,
+   "probes": {
+    "hw2": [
+     {
+      "label": "tableware",
+      "prob": 0.398
+     },
+     {
+      "label": "sign and text",
+      "prob": 0.1806
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0972
+     }
+    ],
+    "hw3": [
+     {
+      "label": "tableware",
+      "prob": 0.4037
+     },
+     {
+      "label": "sign and text",
+      "prob": 0.2809
+     },
+     {
+      "label": "sports equipment",
+      "prob": 0.0617
+     }
+    ]
+   },
+   "true_class": "wall, floor and ceiling"
+  },
+  "context_swap": {
+   "mapnla": "Formal descriptive/idiomatic phrase structure with \"A picture of a dog sitting on fire\" suggesting a humorous or informal image caption context.  The phrase \"A dirty man wearing a shirt made of bricks... and stone\" implies a name or noun phrase follows, likely a personal name or object (\"stone wall\") completing a compound noun or scene detail about the speaker's hiding place.  Final token \"mudli\" is mid-word (\"blue stone + rockie\"), part of an incomplete noun phrase \"John sitting on stone... John snow white and grey\" suggesting continuation with \"wall\" or \"hidden\" or \"a chair\" or similar, likely a humorous personal detail about the subject.",
+   "unaligned": "Mathematical physics exposition with technical prose style, discussing a \"quantum field\" concept using informal argument structure about spacetime and boundary conditions.  The phrase \"And I take the 'body' part as a truncated picture, with the man's past history... (a block of concrete)\" suggests a parenthetical expression involving a composite image or hidden variable, likely a diagram or textual description.  Final token \"block\" ends mid-expression (\"added as...spat out...math 1+5 I've omitted\"), strongly expecting a continuation like \"the block of his own\" or \"a negative integer)\" or \"his own picture,\" completing the clause about the constructed context.",
+   "n_tokens": 55,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.6738
+     },
+     {
+      "label": "person",
+      "prob": 0.1626
+     },
+     {
+      "label": "clothing and accessory",
+      "prob": 0.0496
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.3785
+     },
+     {
+      "label": "person",
+      "prob": 0.3349
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.0924
+     }
+    ]
+   },
+   "true_class": "wall, floor and ceiling"
+  },
+  "box_blank": {
+   "mapnla": "Formal descriptive phrase structure (\"A parked car with a broken window, the man sitting on a bench\") suggests a photo caption or image description context.  The phrase \"A man is sitting on a bench, and the building is gray and empty\" implies a compound noun or phrase describing a specific scene detail, likely \"a concrete\" or \"the bird\" or a humorous situation.  Final token \"morris\" ends mid-phrase \"Sitting picture. Mr. 30 minutes and\" \u2014 part of a list or caption format (\"A man with his bicycle, 'Blurred'\"), strongly expecting \"a\" or \"s\" or \"ed\" to complete the object of the problem.",
+   "unaligned": "Technical mathematical prose with academic prose style, discussing a diagram's logical structure about a \"nonzero\" interval, implying a quoted or parenthetical clause about the display context.  The phrase \"Thus the absence of the second term in the integral, which I assume is visible...and the time he sits\" suggests a parenthetical clause or constraint about the displayed time window or other data.  Final token \"satisfies\" ends mid-clause (\"but not...spaced, I...\"), part of a parenthetical clause listing conditions (\"The absence of the figure, or...\"), strongly expecting \"a[nd]\" or \"the remaining term\" or \"a time delay.\"",
+   "n_tokens": 55,
+   "probes": {
+    "hw2": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.8086
+     },
+     {
+      "label": "street and road",
+      "prob": 0.0512
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.0369
+     }
+    ],
+    "hw3": [
+     {
+      "label": "wall, floor and ceiling",
+      "prob": 0.6467
+     },
+     {
+      "label": "ground and water",
+      "prob": 0.1217
+     },
+     {
+      "label": "street and road",
+      "prob": 0.0539
+     }
+    ]
+   },
+   "true_class": "wall, floor and ceiling"
+  }
+ }
+}

@@ -157,3 +157,17 @@ export interface ProbeView {
   n_tokens: number;
   layer: number;
 }
+
+/** HW4: one region's layer-20 activation, as the two probes and the NLA read it. A probe entry is a string when it failed. */
+export interface Readout {
+  mapnla: string;
+  unaligned: string;
+  probes: { hw2: TopClass[] | string; hw3: TopClass[] | string };
+  n_tokens: number | null;
+  seconds?: number | null;
+  model?: string;
+}
+/** HW4: the VLM's answer about the red box without steering, along the edit's direction, and along a random direction. */
+export interface SteerResult { before: string; after: string; control: string; alpha: number; question: string; seconds?: number }
+/** HW4: precomputed read-outs of the default regions, shipped with the static site (data/readouts.json). */
+export interface DefaultReadout extends Readout { true_class: string | null }

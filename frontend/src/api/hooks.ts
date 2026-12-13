@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { Annotation, AnnotationCreate, AnnotationUpdate, DefaultPrediction, Geometry, ModelReport } from "../types/api";
+import type { Annotation, AnnotationCreate, AnnotationUpdate, DefaultPrediction, DefaultReadout, Geometry, ModelReport } from "../types/api";
 import { useDataSource, useSourceKey } from "./source";
 
 export function useDatasets() {
@@ -101,6 +101,11 @@ async function staticJson<T>(path: string): Promise<T> {
 
 export function useDefaultPredictions() {
   return useQuery({ queryKey: ["default-predictions"], queryFn: () => staticJson<Record<string, DefaultPrediction>>("data/predictions.json"), staleTime: Infinity, retry: false });
+}
+
+/** HW4: precomputed read-outs of every sample's default region (hw4/export_readouts.py), so the static site shows them. */
+export function useDefaultReadouts() {
+  return useQuery({ queryKey: ["default-readouts"], queryFn: () => staticJson<Record<string, Record<string, DefaultReadout>>>("data/readouts.json"), staleTime: Infinity, retry: false });
 }
 
 export function useModelReport(enabled: boolean) {

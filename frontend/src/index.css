@@ -280,3 +280,18 @@ table.metrics tr.ours td { font-weight: 600; }
 .layers .lname { font-weight: 600; font-size: 13px; }
 .topk li.winner .name { font-weight: 700; }
 @media (max-width: 900px) { .pipeline { grid-template-columns: 1fr; } .pipeline .arrow { transform: rotate(90deg); } }
+
+/* HW4 read-out */
+.readout4 { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+.readout4 .probe-row { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.readout4 .probe-col { min-width: 0; }
+.readout4 .readout.nla { border-left: 3px solid var(--model); padding-left: 8px; }
+.readout4 .readout.nla header { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.readout4 .text { margin: 4px 0 0; line-height: 1.45; max-height: none; }
+.readout4 mark { background: color-mix(in srgb, var(--model) 22%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+.readout4 details > summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.readout4 .baseline .text { color: var(--muted); }
+.readout4 .steer textarea { width: 100%; font: inherit; font-size: 13px; padding: 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); }
+.readout4 .steer .toolrow { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.readout4 .steer-res dd strong { color: var(--model); }
+.ask.readout-btn { border-color: var(--model); color: var(--model); }
