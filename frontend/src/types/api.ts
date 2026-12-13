@@ -166,6 +166,12 @@ export interface Readout {
   n_tokens: number | null;
   seconds?: number | null;
   model?: string;
+  stages?: NlaView | null;
+}
+/** HW4 "Visualize the NLA": the region activation before and after MapNLA's AV-map (unit length, chunk means). */
+export interface NlaView {
+  input: { dim: number; norm: number; chunk: number; preview: number[] };
+  mapped: { dim: number; norm: number; cosine: number; preview: number[] };
 }
 /** HW4: the VLM's answer about the red box without steering, along the edit's direction, and along a random direction. */
 export interface SteerResult { before: string; after: string; control: string; alpha: number; question: string; seconds?: number }

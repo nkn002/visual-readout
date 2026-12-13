@@ -4,6 +4,7 @@ import { useDefaultPredictions, useDefaultReadouts, useDescribeRegion, useImport
 import { ReadoutPanel } from "./ReadoutPanel";
 import { TopClasses } from "./TopClasses";
 import { ProbeViewPanel } from "./ProbeViewPanel";
+import { NlaViewPanel } from "./NlaViewPanel";
 import { MentionTags } from "../features/annotate/MentionTags";
 import type { Annotation, AnnotationCreate, Arm, ConditionKey, Dataset, Geometry, PredictResult, ProbeView, Sample, Verdict, Readout } from "../types/api";
 
@@ -103,6 +104,18 @@ export function Inspector(p: Props) {
       setReads((m) => ({ ...m, [r.id]: { error: (e as Error).message } }));
     }
   };
+  type Bbox = Extract<Geometry, { type: "bbox" }>;
+  const [nla, setNla] = useState<{ label: string; box: Bbox; state: "loading" | "ready" | "error"; data?: Readout; error?: string } | null>(null);
+  const showNla = async (label: string, box: Bbox, regionId?: string) => {
+    setNla({ label, box, state: "loading" });
+    try {
+      const data = await src.readoutRegion(sample!.id, box, condition);
+      setNla({ label, box, state: "ready", data });
+      if (regionId) setReads((m) => ({ ...m, [regionId]: data }));
+    } catch (e) {
+      setNla({ label, box, state: "error", error: (e as Error).message });
+    }
+  };
   const [preds, setPreds] = useState<Record<string, PredictResult | { error: string } | "loading">>({});
   const [probe, setProbe] = useState<{ ann: Annotation; state: "loading" | "ready" | "error"; data?: ProbeView; error?: string } | null>(null);
   const showProbe = async (r: Annotation) => {
@@ -183,6 +196,18 @@ export function Inspector(p: Props) {
           onClose={() => setProbe(null)}
         />
       )}
+      {nla && (
+        <NlaViewPanel
+          label={nla.label}
+          sample={sample}
+          box={nla.box}
+          imageUrl={src.fileUrl(sample, condition)}
+          state={nla.state}
+          data={nla.data}
+          error={nla.error}
+          onClose={() => setNla(null)}
+        />
+      )}
       <section>
         <h2>Image</h2>
         <dl className="kv">
@@ -233,6 +258,11 @@ export function Inspector(p: Props) {
                 <button type="button" className="ask predict" onClick={() => void showProbe(a)} title="Show the input, the probe's layers and the output for this region">
                   Visualize the probe
                 </button>
+                {a.geometry.type === "bbox" && (
+                  <button type="button" className="ask readout-btn" onClick={() => void showNla(a.label, a.geometry as Bbox, a.id)} title="HW4: show the input, MapNLA's linear map, the frozen decoder and the explanation for this region">
+                    Visualize the NLA
+                  </button>
+                )}
                 <button
                   type="button"
                   className={`ask heat ${p.heatRegionId === a.id ? "on" : ""}`}
@@ -335,6 +365,16 @@ export function Inspector(p: Props) {
                   condition={condition}
                   canSteer={src.label === "api"}
                 />
+                {src.label === "api" && (
+                  <button
+                    type="button"
+                    className="ask readout-btn"
+                    onClick={() => void showNla(sample.phrase, { type: "bbox", x: sample.box[0] / sample.image_size![0], y: sample.box[1] / sample.image_size![1], w: sample.box[2] / sample.image_size![0], h: sample.box[3] / sample.image_size![1] })}
+                    title="HW4: show the input, MapNLA's linear map, the frozen decoder and the explanation for this region"
+                  >
+                    Visualize the NLA
+                  </button>
+                )}
               </>
             )}
           </>

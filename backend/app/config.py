@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     training_dir: Path = REPO_ROOT / "training"
     train_data: Path = REPO_ROOT / "data" / "raw" / "regions20.npz"  # built by training/prepare_data.py
     hw3_probe: Path = REPO_ROOT / "hw3" / "results" / "best_attn1.pt"  # HW3 attention probe, used by the HW4 read-out
+    avmap: Path = REPO_ROOT / "hw4" / "maps" / "av_L20.npz"  # MapNLA's AV-map, used by the "Visualize the NLA" view
     anthropic_api_key: str | None = None  # falls back to the SDK's own resolution (env, ant auth profile)
     describe_model: str = "claude-opus-5"
 

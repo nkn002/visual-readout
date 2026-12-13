@@ -247,6 +247,13 @@ def test_readout_and_steer_with_fake_model_server(client, monkeypatch):
         probs = [t["prob"] for t in body["probes"][name]]
         assert len(probs) == 3 and probs == sorted(probs, reverse=True)
     assert "vector" not in body and "tokens_b64" not in body
+    st = body["stages"]  # "Visualize the NLA": the unit activation before and after the AV-map
+    assert st["input"]["dim"] == st["mapped"]["dim"] == 3584 and st["input"]["chunk"] == 14
+    assert len(st["input"]["preview"]) == len(st["mapped"]["preview"]) == 256 and -1 <= st["mapped"]["cosine"] <= 1
+    v = toks.astype(np.float32).mean(0)
+    m = np.load(svc.get_settings().avmap)
+    z = (v / np.linalg.norm(v)) @ m["W"].astype(np.float32).T + m["b"].astype(np.float32)
+    assert abs(st["mapped"]["norm"] - float(np.linalg.norm(z))) < 1e-2
     client.post("/api/samples/cf-04/readout", json={"geometry": box})
     assert len(calls) == 1  # the second request is served from the cache
 

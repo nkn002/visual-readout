@@ -4,7 +4,7 @@ import { useDataSource } from "../api/source";
 import { TopClasses } from "./TopClasses";
 
 /** The explanation with its quoted phrases marked: the NLA puts the activation's content inside quotes. */
-function Quoted({ text }: { text: string }) {
+export function Quoted({ text }: { text: string }) {
   const parts = text.split(/("[^"]+"|“[^”]+”)/g);
   return (
     <p className="text">

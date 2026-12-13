@@ -85,8 +85,45 @@ def hw3_predict(tokens_b64: str, shape: list[int], k: int = 3) -> list[dict]:
     return [{"label": classes[i], "prob": round(float(v), 4)} for v, i in zip(top.values.tolist(), top.indices.tolist())]
 
 
+@lru_cache(maxsize=1)
+def _avmap():
+    """MapNLA's AV-map (W, b) as float32, or None when the file is missing."""
+    import numpy as np
+
+    path = get_settings().avmap
+    if not path.exists():
+        return None
+    z = np.load(path)
+    return z["W"].astype(np.float32), z["b"].astype(np.float32)
+
+
+def nla_view(vector: list[float], preview: int = 256) -> dict | None:
+    """The stages of MapNLA for the "Visualize the NLA" view: the unit activation before and after the AV-map.
+
+    Both previews are unit-length vectors averaged in `preview` equal chunks, so the browser draws two small grids
+    on the same scale. The map is the one the model server applies (hw4/mapnla/maps.py): z = unit(v) W^T + b.
+    """
+    import numpy as np
+
+    m = _avmap()
+    v = np.asarray(vector, np.float32)
+    norm = float(np.linalg.norm(v)) if v.ndim == 1 else 0.0
+    if m is None or norm == 0.0 or v.shape[0] != m[0].shape[1]:
+        return None
+    u = v / norm
+    z = u @ m[0].T + m[1]
+    zn = max(float(np.linalg.norm(z)), 1e-12)
+    k = max(1, len(u) // preview)
+
+    def chunks(a):
+        return [round(float(x), 5) for x in a[: k * (len(a) // k)].reshape(-1, k).mean(1)]
+
+    return {"input": {"dim": int(len(u)), "norm": round(norm, 2), "chunk": k, "preview": chunks(u)},
+            "mapped": {"dim": int(len(z)), "norm": round(zn, 3), "cosine": round(float(u @ z) / zn, 4), "preview": chunks(z / zn)}}
+
+
 def readout(raw: dict) -> dict:
-    """The browser's view of an /explain answer: both explanations and both probes' top 3 (no vectors)."""
+    """The browser's view of an /explain answer: both explanations, both probes' top 3 and the map's stages (no vectors)."""
     probes: dict[str, list[dict] | str] = {}
     try:
         probes["hw2"] = classifier.predict(raw["vector"], k=3)
@@ -97,7 +134,8 @@ def readout(raw: dict) -> dict:
     except (ProbeUnavailable, KeyError, ValueError) as e:
         probes["hw3"] = f"unavailable: {e}"
     return {"mapnla": raw.get("mapnla", ""), "unaligned": raw.get("unaligned", ""), "probes": probes,
-            "n_tokens": raw.get("n_tokens"), "seconds": raw.get("seconds"), "model": raw.get("model", "")}
+            "n_tokens": raw.get("n_tokens"), "seconds": raw.get("seconds"), "model": raw.get("model", ""),
+            "stages": nla_view(raw["vector"]) if "vector" in raw else None}
 
 
 def store(key: Key, value: dict) -> dict:

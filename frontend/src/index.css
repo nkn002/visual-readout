@@ -295,3 +295,6 @@ table.metrics tr.ours td { font-weight: 600; }
 .readout4 .steer .toolrow { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
 .readout4 .steer-res dd strong { color: var(--model); }
 .ask.readout-btn { border-color: var(--model); color: var(--model); }
+/* "Visualize the NLA" */
+.nla-out .text { margin: 0 0 6px; line-height: 1.45; font-size: 13px; }
+.nla-out mark { background: color-mix(in srgb, var(--model) 22%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
