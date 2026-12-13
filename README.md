@@ -8,7 +8,7 @@ DS7400 Deep Learning, final application (Homework 4) · Khai-Nguyen Nguyen
 
 ![MapNLA's explanations of six test regions](hw4/figures/qualitative.png)
 
-Earlier homeworks: [README_HW1HW2.md](README_HW1HW2.md) (the region viewer and the HW2 probe) and [hw3/README.md](hw3/README.md) (the HW3 probe). This page is also at [hw4/README.md](hw4/README.md).
+The report is [hw4/report.pdf](hw4/report.pdf). Earlier homeworks: [README_HW1HW2.md](README_HW1HW2.md) (the region viewer and the HW2 probe) and [hw3/README.md](hw3/README.md) (the HW3 probe). This page is also at [hw4/README.md](hw4/README.md).
 
 ## Install and run
 
@@ -48,7 +48,8 @@ python scripts/model_server.py --devices cuda:0,cuda:1,cpu       # or two 24 GB 
 1. **Pick an image** from the 12 Visual Genome images.
 2. **Click "Default region".** The panel shows four read-outs: the HW2 and HW3 probes' top 3 classes, MapNLA's explanation, and the explanation of the NLA without the map.
 3. **Draw your own box and click "Read out (HW4)"** to get the same four read-outs for any region.
-4. **Steer.** Open "Edit the explanation and steer the VLM", replace a word (for example "dog" with "cat"), pick α and click **Steer**. The panel shows the VLM's answer without steering, with steering, and with a random direction.
+4. **Click "Visualize the NLA"** to see every stage for that region: the pooled activation, the AV-map's output, the frozen decoder and the explanation, next to the HW3 probe's classes.
+5. **Steer.** Open "Edit the explanation and steer the VLM", replace a word (for example "dog" with "cat"), pick α and click **Steer**. The panel shows the VLM's answer without steering, with steering, and with a random direction.
 
 The app reports errors in place, such as a missing GPU server or a box that is too small.
 
